@@ -1,0 +1,3 @@
+interface:
+  display_name: "Model router"
+  short_description: "Send each task to the model class it needs"

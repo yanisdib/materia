@@ -1,0 +1,3 @@
+interface:
+  display_name: "Exploration"
+  short_description: "Explore an idea through rounds of questions"

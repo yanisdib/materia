@@ -1,0 +1,3 @@
+interface:
+  display_name: "Skill authoring"
+  short_description: "Check and rewrite skills to follow best practices"

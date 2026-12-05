@@ -1,0 +1,3 @@
+interface:
+  display_name: "Decision record"
+  short_description: "Turn settled decisions into specs and tracker issues"

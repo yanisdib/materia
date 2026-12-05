@@ -178,7 +178,8 @@ export function checkSkill(target) {
     const top = file.split("/")[0];
     const covered = [...linkedFromSkill].some((k) => k === file || file.startsWith(`${k}/`) || k === top);
     const mentioned = text.includes(file) || text.includes(`${top}/`);
-    if (!covered && !mentioned && !/^(evals?|tests?)\//.test(file) && !/^(LICENSE|README)/i.test(file)) {
+    // agents/openai.yaml is harness metadata that Codex reads itself.
+    if (!covered && !mentioned && file !== "agents/openai.yaml" && !/^(evals?|tests?)\//.test(file) && !/^(LICENSE|README)/i.test(file)) {
       warn("B08", rel(path.join(skillDir, file)), 0, "bundled file is never mentioned in SKILL.md");
     }
   }

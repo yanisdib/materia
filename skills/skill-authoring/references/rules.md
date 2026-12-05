@@ -40,7 +40,7 @@ Vague descriptions to replace: "Helps with documents", "Processes data", "Does s
 | B05 | Paths use forward slashes: `reference/guide.md`, never `reference\guide.md`. | Script | Replace the backslashes. |
 | B06 | Files have descriptive names and are grouped by domain or feature: `reference/finance.md`, not `docs/file2.md`. | Manual | Rename by content. |
 | B07 | `SKILL.md` is an overview. It loads detail progressively: the basics inline, with links to advanced or domain-specific files and a line saying when to read each. | Manual | Split by domain or by "basic / advanced", and say which file to read for which task. |
-| B08 | Every file in the skill is used. A bundled file the instructions never mention is either unneeded or poorly signaled. | Script (unreferenced files) | Link it with a reason to read or run it, or delete it. |
+| B08 | Every file in the skill is used. A bundled file the instructions never mention is either unneeded or poorly signaled. The one exception is `agents/openai.yaml`, metadata that a harness, such as Codex, reads itself. | Script (unreferenced files) | Link it with a reason to read or run it, or delete it. |
 
 ## Content
 

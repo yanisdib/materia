@@ -66,6 +66,14 @@ test("vendor names given as examples pass P01", () => {
   assert.deepEqual(checkSkill(dir), []);
 });
 
+test("B08 exempts agents/openai.yaml but no other unmentioned file", () => {
+  const meta = { ...GOOD, "agents/openai.yaml": "x: 1\n" };
+  assert.deepEqual(checkSkill(fixture(meta)), []);
+  const res = checkSkill(fixture({ ...meta, "agents/other.yaml": "x: 1\n" }));
+  assert.deepEqual(rules(res), ["WARN B08"]);
+  assert.ok(res[0].file.endsWith(path.join("agents", "other.yaml")));
+});
+
 test("fenced code is not scanned for prose rules", () => {
   const dir = fixture(withSkill((s) => s + "```\nBefore August 2025 call AskUserQuestion\n```\n"));
   assert.deepEqual(checkSkill(dir), []);
