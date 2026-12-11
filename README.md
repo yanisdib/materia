@@ -87,9 +87,17 @@ Outside Claude Code the hook only acts on routes native to that harness. Give it
 
 ## Layout
 
-Skills live in `skills/<name>/SKILL.md`, where the `skills` CLI and Claude Code plugins look by default. `.agents/skills` is a symlink to `skills/`, so agents that read the agent-neutral location find the same files when you work in this repo. `.claude/skills/<name>` is a symlink to each skill for Claude Code. Agents live in `agents/` (the plugin default), with `.claude/agents/<name>.md` symlinks.
+Skills live in `skills/<name>/SKILL.md`, where the `skills` CLI and Claude Code plugins look by default. `.agents/skills` is a symlink to `skills/`, so agents that read the agent-neutral location find the same files when you work in this repo. `.claude/skills/<name>` is a symlink to each skill for Claude Code. Agents live in `agents/` (the plugin default), with `.claude/agents/<name>.md` symlinks. Each skill also has `agents/openai.yaml`, which holds the display name and short description that Codex shows in its skill list.
 
-To add a skill, create `skills/<name>/SKILL.md` and symlink it:
+To add a skill, create `skills/<name>/SKILL.md` and `skills/<name>/agents/openai.yaml`:
+
+```yaml
+interface:
+  display_name: "<Skill name>"
+  short_description: "<What it does, in plain words>"
+```
+
+Then symlink the skill:
 
 ```sh
 ln -s ../../skills/<name> .claude/skills/<name>

@@ -1,13 +1,13 @@
 {
   "name": "materia",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Agent skillset for different domains.",
   "author": {
     "name": "Yanis Dib"
   },
   "repository": "https://github.com/yanisdib/materia",
   "license": "MIT",
-  "keywords": ["skills", "agents", "exploration", "commit", "git", "model-router", "subagents", "skill-authoring", "evidence", "research", "whoami", "resume", "cv"],
+  "keywords": ["skills", "agents", "exploration", "commit", "git", "model-router", "subagents", "skill-authoring", "evidence", "research", "decision-record", "specs", "issues", "implementation-plan", "tickets", "whoami", "resume", "cv"],
   "skills": "./skills/",
   "hooks": "./hooks/copilot.json"
 }
