@@ -1,6 +1,6 @@
 ---
 name: exploration
-description: Explore an idea, design, or plan by interviewing the user in numbered question rounds until every decision is resolved, and record them in docs/decision-map.md. Use when the user wants to think an idea through before planning it, or asks to explore one.
+description: Explore an idea, design, or plan by interviewing the user in numbered question rounds until every decision is resolved, and record them in a numbered decision map under docs/decision-maps. Use when the user wants to think an idea through before planning it, or asks to explore one.
 ---
 
 Explore the user's idea until it is mature enough to plan. Question the user with the Socratic method until nothing is left to ask and you and the user agree on every aspect of the idea.
@@ -11,7 +11,14 @@ Chart the idea as a **decision map**. The user's original request is the origin.
 
 A decision is **decided** once the user explicitly chooses. The **frontier** is every open decision whose dependencies are all decided. You can ask these now without guessing at answers you haven't heard. A decision that depends on another open one belongs to a later frontier.
 
-Write the map to `./docs/decision-map.md`. Use exactly that name, in the `docs` folder at the project root. Create the folder if it is missing. If you're not in the repository the idea belongs to, say so before creating the file. Follow the layout in [references/decision-map-template.md](references/decision-map-template.md). The file has four parts, each with one job:
+Each exploration writes its own map file in `./docs/decision-maps/` at the project root, named `<NNN>-<idea-slug>.md`, such as `001-habit-tracker.md`. The folder says what the file is, and the name says which idea and in what order. Keep only decision maps in this folder, so the numbers count maps alone.
+
+- `<NNN>` is the next free number: one more than the highest number in the folder, padded to three digits. The first map is 001. Never reuse or change a file's number, because other documents cite it.
+- `<idea-slug>` names the idea in two to four lowercase words joined by hyphens.
+- Create the folder if it is missing. If you're not in the repository the idea belongs to, say so before creating the file.
+- An exploration that extends an existing map writes to that map's file and creates no new one, as the Existing map section describes.
+
+Follow the layout in [references/decision-map-template.md](references/decision-map-template.md). The file has four parts, each with one job:
 
 - **Status, at the top.** The recap, the current round and its frontier, and the **Open** list: every decision or check still needing a call, written as its full question, with the reason and the blocking condition if any. A session that loses its context must be able to resume from this part alone.
 - **Part 1, Decisions.** Grouped by the round and frontier in which each was asked. Every decision is a full entry with its state shown, `DECIDED` or `OPEN`, and these fields:
@@ -34,13 +41,16 @@ Rules for keeping the map:
 
 ## Existing map
 
-Before anything else, check for `./docs/decision-map.md`. When it exists, it is the reference for the new exploration. Read it in full before Round 1.
+Before anything else, list `./docs/decision-maps/`. Read the title and status of each map, and find the one whose idea the request continues. That map is the reference for the new exploration, and its file is the one you write to. Read it in full before Round 1. When no map matches, start a new file with the next number.
+
+Also look for a `./docs/decision-map.md` left by an earlier version of this skill. Treat it as a map, and offer to move it into the folder under the next number.
 
 - **Its decisions stand.** A `DECIDED` entry is already answered. Use it as a dependency the way you would use an answer from this session, and never ask it again.
 - **Skip what the map already settles.** Before asking a question, compare your lean or recommendation with what the map decides. When the map's decision matches your lean or recommendation exactly, drop the question and record it in the round log with the answer "carried from the map, <decision ID>". Ask only what the map leaves open or never covers.
 - **Raise a conflict, don't re-ask.** When your recommendation differs from a decided entry, or a new fact weakens it, don't ask the question afresh. Flag the decision, say what differs and why, and offer to reopen it. It stays decided until the user reopens it.
 - **Extend the file, never replace it.** Continue its round numbers and IDs, keep its evidence, and add new decisions, evidence, and round-log rows beside the old ones. Its `OPEN` entries and coverage gaps join the frontier.
-- **Check that it fits.** If the new request explores a different idea from the map's origin, say so and ask whether to extend this map before writing to it.
+- **Check that it fits.** If the request only partly overlaps a map's idea, say so and ask whether to extend that map or start a new one before writing anything.
+- **Use the other maps too.** A new idea can rely on decisions in another map, such as a shared server stack. Those decisions stand as well. Cite them with the map's number before the ID, such as 001-B1, so the IDs of different maps never clash.
 
 ## Coverage
 
@@ -95,7 +105,7 @@ a. <choice, as how you would carry it out> (<confidence>)
 b. <choice, as how you would carry it out> (<confidence>)
 Recommendation: <recommended decision with a factual explanation>
 
-<example answer line> · ./docs/decision-map.md
+<example answer line> · ./docs/decision-maps/<NNN>-<idea-slug>.md
 ```
 
 - **Standalone questions.** Write every question so it makes sense read alone, as if the user had never seen the earlier rounds. Name the thing being decided, the layer it belongs to, the earlier decisions it rests on, and why it matters now. State each choice in full.
@@ -175,4 +185,4 @@ If the user disputes a line, set that decision back to `OPEN`, add it to the Ope
 Once the user accepts the recap, offer the next steps. Start none without their go-ahead.
 
 1. **Optional research.** Offer to research the whole decision map in depth with a research skill, if one is available, and to write the findings into Part 2 of the map. The plan can then use those sourced facts.
-2. **Planning.** Offer to turn the recap into epics and issues, using the user's own planning skill or an existing one they choose. If the exploration was used on its own, `./docs/decision-map.md` is the document they can plan from.
+2. **Planning.** Offer to turn the recap into epics and issues, using the user's own planning skill or an existing one they choose. If the exploration was used on its own, the map file is the document they can plan from.

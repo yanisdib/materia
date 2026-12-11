@@ -1,6 +1,6 @@
 # Decision map template
 
-Write the map to `./docs/decision-map.md` with this layout. Replace the angle-bracket placeholders. The example rows show the expected level of detail.
+Write the map to `./docs/decision-maps/<NNN>-<idea-slug>.md` with this layout. Replace the angle-bracket placeholders. The example rows show the expected level of detail.
 
 ````markdown
 # Decision map: <idea name>
