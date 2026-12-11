@@ -1,0 +1,3 @@
+interface:
+  display_name: "Implementation plan"
+  short_description: "Slice specs into agent-ready tickets with a dependency graph"

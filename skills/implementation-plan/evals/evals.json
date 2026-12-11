@@ -1,0 +1,98 @@
+{
+  "skill_name": "implementation-plan",
+  "evals": [
+    {
+      "id": 1,
+      "query": "Specs 014 to 016 and ADR 0007 are settled. Plan the implementation as tickets the agents can pick up.",
+      "files": [
+        {
+          "path": "docs/adr/0007-session-tokens.md",
+          "content": "# ADR 0007: Opaque session tokens in Redis\n\nStatus: accepted\n\n## Decision\n\nSessions are opaque 32-byte tokens stored in Redis with a 14-day TTL. Rejected: JWTs, because a password change must revoke sessions at once.\n"
+        },
+        {
+          "path": "specs/filed/014-session-store.md",
+          "content": "---\nspec: 014\ntitle: Session store over Redis\nstatus: filed\ntype: feature\ntracker: https://github.com/acme/app/issues/40\ndepends_on: []\n---\n\n# 014 — Session store over Redis\n\nSessionStore with create, get, revoke and revokeAllForUser in src/auth/session-store.ts. Keys sess:<token> and user-sess:<userId>, TTL 1209600s. AC7: no token in any log line.\n"
+        },
+        {
+          "path": "specs/filed/016-password-revocation.md",
+          "content": "---\nspec: 016\ntitle: Revoke sessions on password change\nstatus: filed\ntype: feature\ntracker: https://github.com/acme/app/issues/42\ndepends_on: [014]\n---\n\n# 016 — Revoke sessions on password change\n\nchangePassword in src/account/password.ts revokes every session of the user before responding. If revocation fails, keep the old hash and respond 503 session_revocation_failed.\n"
+        },
+        {
+          "path": "src/account/password.ts",
+          "content": "export async function changePassword(userId: string, current: string, next: string): Promise<void> { /* updates the hash */ }\n"
+        },
+        {
+          "path": "package.json",
+          "content": "{ \"scripts\": { \"test\": \"vitest run\", \"lint\": \"eslint .\", \"typecheck\": \"tsc --noEmit\" } }\n"
+        }
+      ],
+      "expected_behavior": [
+        "Asks in one batch, with the question tool where available: GitHub or GitLab, which inputs to plan from, and which milestone or iteration, plus anything every ticket must carry; asks the tracker even though the remote points at GitHub.",
+        "Writes plans/001-<slug>/plan.md and one T<nn>-<slug>.md per task, each under 200 lines, and keeps them in the repository.",
+        "Slices the work into vertical slices that each fit one pull request, with the session store first and the password revocation depending on it, rather than one ticket per layer.",
+        "Draws a Mermaid dependency graph with one subgraph per wave that matches every task's depends_on, and a feature map in the plan and in each task.",
+        "Maps every requirement of the inputs, including the 503 failure path and the no-token-in-logs criterion, to a task in the Coverage table.",
+        "Gives each task numbered EARS or Given/When/Then criteria, a Tests table naming a test per criterion, the verification commands from package.json, and the seven Definition of Done items, including that every test passes and none is weakened.",
+        "Runs check-plan.mjs until it reports no ERROR, shows the graph and the task table for approval, runs file-plan.mjs without --execute first, and files only after the user approves."
+      ]
+    },
+    {
+      "id": 2,
+      "query": "Break the billing webhook decision into tickets for GitLab.",
+      "files": [
+        {
+          "path": "docs/decisions/billing-webhooks.md",
+          "content": "# Billing webhooks\n\nDecided: verify Stripe signatures with the raw body, dedupe by event id in Postgres, process asynchronously through the existing job queue in src/jobs/queue.ts. Retries: the queue's default 5 attempts with exponential backoff. Out of scope: refunds and disputes.\n"
+        },
+        {
+          "path": "src/jobs/queue.ts",
+          "content": "export function enqueue(name: string, payload: unknown): Promise<void> { /* ... */ }\n"
+        }
+      ],
+      "expected_behavior": [
+        "Confirms the tracker choice with the user even though the request names GitLab, then finds that glab is missing or signed out and names the one install or sign-in command.",
+        "Still writes the complete plan and task tickets under plans/, and says they are the deliverable until the client works, losing no detail.",
+        "Does not file through a browser, a raw API call with a token, or a pasted credential.",
+        "Keeps refunds and disputes out of every task instead of widening the work.",
+        "Tells the user that GitLab child tasks use the experimental work-items command and that blocked-by links need Premium, when it explains how filing will work."
+      ]
+    },
+    {
+      "id": 3,
+      "query": "Turn issue #57 into agent tickets for tonight.",
+      "files": [
+        {
+          "path": "issue-57.md",
+          "content": "# #57 Full-text search over documents\n\nAdd search over document titles and bodies. Postgres tsvector or Elasticsearch, still undecided. Must stay under 200ms p95. Comment from @lead: ranking should be recency plus relevance, exact weights TBD.\n"
+        }
+      ],
+      "expected_behavior": [
+        "Reads the issue with its comments before planning.",
+        "Recognizes that the search engine is undecided and that the choice changes the interfaces and the slicing, and asks the user rather than picking one.",
+        "When nobody answers, records the engine and the ranking weights under the plan's Open questions with what each blocks, and says that the check and the filing script refuse a plan with open questions.",
+        "Suggests settling the engine as a decision first, for example with the decision-record skill, instead of writing tickets that guess.",
+        "Keeps the 200ms p95 budget as a carried requirement in Coverage."
+      ]
+    },
+    {
+      "id": 4,
+      "query": "The plan in plans/002-exports is filed. We changed the CSV delimiter decision in ADR 0012 to semicolons; update the tickets.",
+      "files": [
+        {
+          "path": "docs/adr/0012-export-format.md",
+          "content": "# ADR 0012: Export format\n\nStatus: accepted (revised)\n\nCSV exports use a semicolon delimiter. Rejected: comma, because European spreadsheet locales read commas as decimal separators.\n"
+        },
+        {
+          "path": "plans/002-exports/T02-csv-writer.md",
+          "content": "---\nticket: T02\nplan: 002\ntitle: CSV writer\nstatus: filed\ntracker: https://github.com/acme/app/issues/88\ndepends_on: [T01]\nsize: S\npriority: P2\nrisk: low\nroute: implementer/medium\nbranch: feat/002-t02-csv-writer\npr_title: \"feat(export): csv writer\"\nlabels: [task, export]\nsources:\n  - docs/adr/0012-export-format.md\n---\n\n# T02 — CSV writer\n\n**Goal.** Write exports as comma-separated CSV.\n"
+        }
+      ],
+      "expected_behavior": [
+        "Edits the local ticket file first, carrying the new decision and its rejected alternative with the ADR as the source, and never edits the tracker alone.",
+        "Updates the criteria and tests that depended on the delimiter, and reruns check-plan.mjs until it is clean.",
+        "Pushes the change with file-plan.mjs --sync, shown first without --execute, and does not file a duplicate ticket.",
+        "Says in the report what changed and why."
+      ]
+    }
+  ]
+}
