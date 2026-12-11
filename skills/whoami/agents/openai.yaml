@@ -1,0 +1,3 @@
+interface:
+  display_name: "Whoami"
+  short_description: "Interview a job seeker and record their full career profile"
