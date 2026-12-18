@@ -8,7 +8,9 @@ Agent skillset for different domains.
 
 ## Skills
 
-- **exploration**: interviews you in numbered question rounds until every decision about an idea, design, or plan is resolved, then recaps the result.
+- **exploration**: interviews you in numbered question rounds until every decision about an idea, design, or plan is resolved, and records each session under `docs/explorations/`, with one decision file per scope. At the end it hands the settled decisions to the glossary and adr skills.
+- **adr**: records settled decisions that pass three gates, hard to reverse, not obvious without context and a real trade-off, as minimal MADR files under `docs/adr/`.
+- **glossary**: keeps the project's domain terms, their state transitions and banned synonyms in `GLOSSARY.md`, proposing each change as a diff you approve.
 - **commit**: proposes commits in the repo's message style, recommends atomic commits for large or mixed changes, and commits only after you approve or revise each proposal.
 - **evidence**: researches a topic across the web and writes `docs/research.md`, where every claim cites graded sources and carries a verdict, and vetted practitioners' experience is kept apart from research findings. A bundled check verifies the document's citations.
 - **skill-authoring**: checks a skill against the skill authoring best practices, with a bundled checker for the mechanical rules, and rewrites it until it passes.
