@@ -1,6 +1,6 @@
 ---
 name: model-router
-description: Route each request to the model class its task needs. Delegate to a sub-agent on that model whenever it differs from the session model, and choose its model, effort, brief and isolation, with escalation rules, guardrails and fallbacks. Use on every user request before acting, and before delegating work or picking a model for one.
+description: Route each request to the model class its task needs, and delegate it to a sub-agent on that model with the effort, brief, escalation and fallbacks the route sets. Use when handling any user request, before acting, and before delegating work or picking a model for it.
 ---
 
 Route each delegated task to the cheapest model class that can do it, at the lowest effort that works, with a brief that carries only what it needs. Models are classes: fast, mid and flagship. `routes.json` sets each route's class, effort and tools. The user's profile says which models they can reach.
@@ -119,3 +119,5 @@ For a step on `dispatch` (red-team in the default profile), follow section 5 of 
 - Read `references/harnesses.md` for the profile format, per-harness file keys and the dispatch contract.
 - Read `references/evidence.md` to see the source of a rule before changing it.
 - Run `node scripts/router.mjs doctor` after editing a profile, and `generate` to write agent files.
+- Edit a profile from `profiles/default.json` or one of the examples in `profiles/`: `chatgpt-codex.json`, `copilot-pro.json`, `opencode-mixed.json`, `antigravity-only.json` and `antigravity-openrouter.json`. Copy the closest one to `profile.local.json`; do not edit `default.json` for one user.
+- Edit a route agent's instructions in `prompts/<route>.md`, such as `prompts/scout.md`, never in the generated agent files: `generate` copies `architect.md`, `implementer.md`, `red-team.md`, `reviewer.md`, `scout.md`, `web-analyst.md`, `web-extractor.md` and `web-researcher.md` into them.
