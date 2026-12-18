@@ -1,6 +1,6 @@
 ---
 name: implementation-plan
-description: Turn settled specs, GitHub issues or GitLab work items, and ADRs into an implementation plan of agent-ready tickets, a parent plan with a Mermaid dependency graph in parallel waves and task tickets under 200 lines, each with a feature map, exact interfaces, acceptance criteria mapped to tests and a Definition of Done that requires every test to pass. Files them to GitHub or GitLab, as the user chooses, and keeps every ticket under plans/ in the repository for offline work. Use when the user asks to plan the implementation of specs, issues or ADRs, to break them into tasks, tickets, sub-issues or child work items, or to prepare work for coding agents.
+description: Turn settled specs, issues or work items, and ADRs into agent-ready tickets: a parent plan with a Mermaid dependency graph, and task tickets with exact interfaces and tests, filed to GitHub or GitLab with a copy under plans/. Use when the user asks to plan the implementation of specs, issues or ADRs, to break them into tasks, tickets, sub-issues or child work items, or to prepare work for coding agents.
 ---
 
 Turn settled work into an implementation plan that coding agents can execute and a person can grasp in a minute: one plan ticket holding the dependency graph, and one task ticket per pull request. Each task is a vertical slice that one agent finishes in one fresh context window, that leaves the main branch green, and whose ticket carries everything the implementer needs in under 200 lines.

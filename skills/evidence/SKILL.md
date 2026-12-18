@@ -1,6 +1,6 @@
 ---
 name: evidence
-description: Research a topic across the web and write docs/research.md, a fact-checked source of truth in which every claim cites graded sources and carries a verdict, with studies and scholarly work kept apart from vetted practitioners' experience. Use when the user asks to research a topic, establish or fact-check what is known about it, gather the best evidence or sources, or write a research document.
+description: Research a topic across the web and write docs/research.md, where every claim cites graded sources and carries a verdict, and studies are kept apart from practitioners' experience. Use when the user asks to research a topic, establish or fact-check what is known about it, gather the best evidence or sources, or write a research document.
 ---
 
 Find what is known about a topic from the best evidence on the web, check every fact, and record the result in `docs/research.md`. Every statement in the document cites a source, and every claim carries a verdict. Research evidence and practitioner experience sit in separate sections. A practitioner's report never carries the weight of a study.
