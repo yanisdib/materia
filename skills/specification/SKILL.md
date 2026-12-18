@@ -3,7 +3,7 @@ name: specification
 description: Turn the settled decisions of an exploration session and the ADRs into short What/Why specs under specs/, where every acceptance criterion cites its decision and a bundled check fails any open question, vague word, untraced criterion or implementation detail. Use when the user asks to write specs or a specification, or to turn an exploration session, decision map, contract or ADRs into specs for agents or the team.
 ---
 
-Translate decisions that are already settled into specs that say **what** a change must do and **why**. A spec decides nothing, and says nothing about **how**: no files, functions, schemas, code or steps. Those are the implementer's to choose, within the constraints.
+Translate decisions that are already settled into specs that say **what** a change must do and **why**. A spec decides nothing, and says nothing about **how**: no files, functions, schemas, code or steps, and no named library, service or vendor. Those are the implementer's to choose, within the constraints.
 
 ## Guardrails
 
@@ -66,6 +66,7 @@ Follow `references/spec-template.md`, with `status: draft`. Keep it short:
 - State each fact once, in the section that owns it.
 - Use the glossary's terms, never the words it says to avoid.
 - Write the number, not the adjective.
+- Leave out a decision that only fixes how, such as a library, service or datastore. Its ADR binds through `## Constraints`, so it gets no `## Decisions` row and no criterion names it.
 
 ### 5. Gate until the check passes
 
