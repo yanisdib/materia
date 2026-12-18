@@ -4,13 +4,13 @@
     "name": "Yanis Dib"
   },
   "metadata": {
-    "description": "Agent skillset for different domains."
+    "description": "Agent skills that take an idea through exploration, ADRs and specs to agent-ready tickets, and route sub-agent work to the model class each task needs."
   },
   "plugins": [
     {
       "name": "materia",
       "source": "./",
-      "description": "Agent skillset for different domains."
+      "description": "Agent skills that take an idea through exploration, ADRs and specs to agent-ready tickets, and route sub-agent work to the model class each task needs."
     }
   ]
 }
