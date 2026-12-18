@@ -1,9 +1,15 @@
 ---
 name: exploration
-description: Explore an idea, design, or plan by interviewing the user in numbered question rounds until every decision is resolved, and record them in a numbered decision map under docs/decision-maps. Use when the user wants to think an idea through before planning it, or asks to explore one.
+description: Explore an idea, design, or plan by questioning the user in numbered rounds until every decision is made, record each session under docs/explorations, then hand the settled decisions to the glossary and adr skills. Use when the user wants to think an idea through before planning it, or asks to explore one.
 ---
 
 Explore the user's idea until it is mature enough to plan. Question the user with the Socratic method until nothing is left to ask and you and the user agree on every aspect of the idea.
+
+## Files you read and write
+
+- **Reads:** `./docs/explorations/`, `GLOSSARY.md` and `GLOSSARY-MAP.md`, `./docs/adr/`, and `src/`.
+- **Writes:** the session's files in its exploration folder. Nothing else, and never `src/`. The glossary and adr skills write `GLOSSARY.md` and `./docs/adr/` after the session, as the Glossary and ADRs section describes.
+- **No glossary or ADR during the rounds.** Never create or edit `GLOSSARY.md` or an ADR while a decision is still open, and don't offer to. Both record settled decisions only.
 
 ## The decision map
 
@@ -11,54 +17,61 @@ Chart the idea as a **decision map**. The user's original request is the origin.
 
 A decision is **decided** once the user explicitly chooses. The **frontier** is every open decision whose dependencies are all decided. You can ask these now without guessing at answers you haven't heard. A decision that depends on another open one belongs to a later frontier.
 
-Each exploration writes its own map file in `./docs/decision-maps/` at the project root, named `<NNN>-<idea-slug>.md`, such as `001-habit-tracker.md`. The folder says what the file is, and the name says which idea and in what order. Keep only decision maps in this folder, so the numbers count maps alone.
+### One session, one folder
 
-- `<NNN>` is the next free number: one more than the highest number in the folder, padded to three digits. The first map is 001. Never reuse or change a file's number, because other documents cite it.
-- `<idea-slug>` names the idea in two to four lowercase words joined by hyphens.
-- Create the folder if it is missing. If you're not in the repository the idea belongs to, say so before creating the file.
-- An exploration that extends an existing map writes to that map's file and creates no new one, as the Existing map section describes.
+Each exploration session writes its map to its own folder, `./docs/explorations/EXPLORATION-<NNN>-<topic-slug>/`, such as `EXPLORATION-004-habit-reminders/`. A session is one run of this skill, from the first round to the accepted recap. Keep only exploration folders in `./docs/explorations/`.
 
-Follow the layout in [references/decision-map-template.md](references/decision-map-template.md). The file has four parts, each with one job:
+- `<NNN>` is one more than the highest number in `./docs/explorations/`, padded to three digits. The first session is 001. Never reuse or change a number once the folder is merged, because other documents cite it. If another branch merged the same number first, take the next free number before anything cites yours.
+- `<topic-slug>` names the session's topic in two to four lowercase words joined by hyphens.
+- Create the folders if they are missing. If you're not in the repository the idea belongs to, say so before creating them.
 
-- **Status, at the top.** The recap, the current round and its frontier, and the **Open** list: every decision or check still needing a call, written as its full question, with the reason and the blocking condition if any. A session that loses its context must be able to resume from this part alone.
-- **Part 1, Decisions.** Grouped by the round and frontier in which each was asked. Every decision is a full entry with its state shown, `DECIDED` or `OPEN`, and these fields:
+The folder holds two kinds of file. Follow the layout in [references/decision-map-template.md](references/decision-map-template.md).
+
+- **The session file, `EXPLORATION-<NNN>.md`.** Everything about the session except the decisions:
+  - **Header:** the idea, the date, the state (`in progress` or `closed`), **Builds on** (earlier sessions), and **Supersedes** (earlier decisions this session replaces).
+  - **Status:** the recap, the current round and its frontier, the **Open** list, and the coverage list. The Open list holds every decision or check still needing a call, written as its full question, with the reason and the blocking condition if any. A session that loses its context must be able to resume from this file alone.
+  - **Carried decisions:** a table of the earlier decisions and ADRs this session relies on, each with its ID and its choice in words.
+  - **Sources and evidence:** every fact and every source, grouped by topic, such as market, regulation, or platform. Each item has its ID, its source, and exactly one status tag. Studies that compare results go in a table: study, setting, result, status.
+  - **Round log, at the bottom:** a table per round mapping each question to its decision ID and the user's answer.
+- **Scope files, `EXPLORATION-<NNN>-<scope>.md`.** The decisions, one file per scope, such as `EXPLORATION-004-architecture.md`. Take the scopes from the idea type's list in [references/coverage.md](references/coverage.md). Create a scope file when the session first asks a question in that scope, and never an empty one. Group its decisions by round. Every decision is a full entry with its state shown, `DECIDED` or `OPEN`, and these fields:
   - **Question**: the question as asked, in full, so the entry reads on its own.
   - **Decision**: the choice, with any detail the user added.
   - **What it means**: how it will be carried out, and what it rules out.
   - **Depends on / Unblocks**: decision IDs.
   - **Evidence**: evidence IDs only.
-- **Part 2, Sources and evidence.** Every fact and every source, grouped by topic, such as market, studies, regulation, or platform. Each item has its ID, its source, and exactly one status tag. Studies that compare results go in a table: study, setting, result, status.
-- **Part 3, Round log, at the bottom.** A table per round mapping each question to its decision ID and the user's answer. Round history stays here, not in the status summary.
+  - **Alternatives rejected**: each choice the user didn't pick, with a one-line reason, or "none".
+  - **Supersedes**: the earlier decision this one replaces, if any.
+  - **ADR**: the ADR's ID, once one records this decision.
 
 Rules for keeping the map:
 
-- **Sources and decisions stay apart.** Part 1 never holds a source, URL, author, or citation, only evidence IDs. Part 2 never states a choice.
-- **Stable IDs.** Give each decision and evidence item an ID, such as A1, B0, or E3. Add new IDs. Retire an old one by marking it, never by renumbering, because other documents cite these IDs.
+- **Sources and decisions stay apart.** A scope file never holds a source, URL, author, or citation, only evidence IDs. The evidence part never states a choice.
+- **Stable IDs.** Give each decision and evidence item an ID that is unique across the session's files, such as A1, B0, or E3. Outside the session, cite it with the session prefix, such as `EXPLORATION-001-B1`. Retire an ID by marking it, never by renumbering.
 - **Status tags.** Tag every evidence item with one of: `[confirmed]`, `[corrected]`, `[secondary]`, `[unverified]`, `[contested]`, `[do not cite]`. When a check corrects a fact, fold the correction into that item and update its tag. Do not keep a separate corrections list.
-- **Flag a changed fact.** If a new fact changes a decision, set it back to `OPEN`, add it to the Open list, and say why. Do not edit the decision silently.
+- **Flag a changed fact.** If a new fact changes a decision of this session, set it back to `OPEN`, add it to the Open list, and say why. Do not edit the decision silently.
 - **Our reading.** Label your own synthesis across sources as "Our reading". It is an inference, not a source claim.
 - **Update at once.** Write each decision as `DECIDED` the moment the user answers, with every field filled.
+- **Closed means read-only.** Once the glossary diff and the ADRs are approved or declined, set the state to `closed`. Never edit a closed session again, with one exception: add `Superseded by EXPLORATION-<NNN>-<ID>` to a decision that a later session replaces.
 
-## Existing map
+## Earlier sessions
 
-Before anything else, list `./docs/decision-maps/`. Read the title and status of each map, and find the one whose idea the request continues. That map is the reference for the new exploration, and its file is the one you write to. Read it in full before Round 1. When no map matches, start a new file with the next number.
+Before anything else, list `./docs/explorations/` and read the header of each session file: its idea, state, and Builds on. Also check for maps in older layouts, as the Old patterns section describes.
 
-Also look for a `./docs/decision-map.md` left by an earlier version of this skill. Treat it as a map, and offer to move it into the folder under the next number.
-
-- **Its decisions stand.** A `DECIDED` entry is already answered. Use it as a dependency the way you would use an answer from this session, and never ask it again.
-- **Skip what the map already settles.** Before asking a question, compare your lean or recommendation with what the map decides. When the map's decision matches your lean or recommendation exactly, drop the question and record it in the round log with the answer "carried from the map, <decision ID>". Ask only what the map leaves open or never covers.
-- **Raise a conflict, don't re-ask.** When your recommendation differs from a decided entry, or a new fact weakens it, don't ask the question afresh. Flag the decision, say what differs and why, and offer to reopen it. It stays decided until the user reopens it.
-- **Extend the file, never replace it.** Continue its round numbers and IDs, keep its evidence, and add new decisions, evidence, and round-log rows beside the old ones. Its `OPEN` entries and coverage gaps join the frontier.
-- **Check that it fits.** If the request only partly overlaps a map's idea, say so and ask whether to extend that map or start a new one before writing anything.
-- **Use the other maps too.** A new idea can rely on decisions in another map, such as a shared server stack. Those decisions stand as well. Cite them with the map's number before the ID, such as 001-B1, so the IDs of different maps never clash.
+- **Resume an open session.** If a session on this idea is `in progress`, continue it in its own files, with its round numbers and IDs. Its `OPEN` entries and coverage gaps join the frontier.
+- **Otherwise start a new session** with the next number. List the closed sessions it continues under Builds on. Read their session files, and the scope files the request touches, in full before Round 1. When the request only partly overlaps an earlier session, say so and ask whether it builds on it.
+- **Their decisions stand.** A `DECIDED` entry of an earlier session is already answered. Add it to the Carried decisions table, use it as a dependency, and never ask it again.
+- **Skip what is settled.** Before asking a question, compare your lean or recommendation with what an earlier session decides. When they match exactly, drop the question and record it in the round log with the answer "carried, <full ID>", such as "carried, EXPLORATION-001-B1". Ask only what earlier sessions leave open or never cover.
+- **Raise a conflict, don't re-ask.** When your recommendation differs from a decided entry, or a new fact weakens it, flag the decision, say what differs and why, and offer to reopen it. It stays decided until the user reopens it.
+- **Supersede, never edit.** When the user reopens an earlier decision, decide it again in this session under a new ID. Record the old ID under Supersedes, on the new decision and in the header, and add `Superseded by <new full ID>` to the old entry.
+- **Read the glossary and the ADRs.** Use the glossary's terms in your questions, and never a word it lists under `_Avoid_`. An accepted ADR stands like a `DECIDED` entry: carry it, and raise a conflict with it the same way instead of re-asking. Check `src/` for the terms and patterns the code already uses.
 
 ## Coverage
 
-A missed decision is the costliest failure, because the plan is then built without it. Before Round 1, build a **coverage list** of every layer and topic the idea needs decided. Start from the checklist for the idea's type in [references/coverage.md](references/coverage.md), then add what is specific to this idea. Keep the list in the status part of the map.
+A missed decision is the costliest failure, because the plan is then built without it. Before Round 1, build a **coverage list** of every dimension the idea needs decided. A dimension is a layer of the system, such as the backend, or a topic, such as pricing. Start from the checklist for the idea's type in [references/coverage.md](references/coverage.md), then add what is specific to this idea. Keep the list in the session file's status.
 
 - **Name every layer.** Break the request into its layers and sides before asking anything. For software, that means at least the frontend, the backend, the infrastructure, the data, and how they connect, plus security, quality, operations, and cost. A plan that decides only the layer the user talked about is incomplete.
 - **Explore each layer as its own branch.** Apply every Socratic lens to it. One choice can span several layers, such as a hosted backend platform, but each layer still needs its own decisions on how it is built, run, secured, and paid for.
-- Give every dimension at least one decision, even one the user never mentioned or that seems obvious. A dimension the existing map already decides is covered.
+- Give every dimension at least one decision, even one the user never mentioned or that seems obvious. A dimension an earlier session already decides is covered.
 - **Complete each pair.** When a decision covers one side of a system, add its counterpart: client and server, frontend and backend, app and infrastructure, write and read, build and run, launch and operations, success and failure. Deciding the client stack without the server stack is a gap.
 - **Show the list.** Show the coverage list in Round 1 and ask the user, as one of the round's questions, whether a layer or topic is missing.
 - After each round, check the coverage list against the map. A dimension with no decision is a gap. Add it to the next frontier.
@@ -68,7 +81,15 @@ Every decision needs an answer from the user. "Not needed" or "defer" counts onl
 
 ## Rounds
 
-1. List the frontier. Remove any question the existing map already settles, as the Existing map section describes.
+Before Round 1:
+
+1. Read the earlier sessions, the glossary, the ADRs, and `src/`, as the Earlier sessions section describes.
+2. Build the coverage list, as the Coverage section describes.
+3. Send researchers on the areas that need facts, as the Research section describes.
+
+Then run each round:
+
+1. List the frontier. Remove any question an earlier session already settles, as the Earlier sessions section describes. Never ask a question whose dependency is still open, even in the same round. Before sending the round, check each question's Depends on: every ID must be `DECIDED`. Keep Depends on and Unblocks consistent in both directions: if A1 unblocks B0, B0 depends on A1 and waits for it.
 2. Ask the rest in one round, in the format below.
 3. Wait for the user. Only their explicit answer decides. Accepting a recommendation counts, as in "1 yes" or "2b".
 4. Read each answer in full, not only its letter.
@@ -82,7 +103,7 @@ Every decision needs an answer from the user. "Not needed" or "defer" counts onl
    - What is its counterpart, and is that decided too?
 
    Each gap becomes a new question.
-7. Merge the answers into the map: each decision as a full `DECIDED` entry in Part 1, its evidence links, the round-log row in Part 3, the Open list, and the coverage list. Each `DECIDED` decision puts the decisions that depend on it on the frontier. An answer can also add, remove, or reorganize branches.
+7. Merge the answers into the map: each decision as a full `DECIDED` entry in its scope file with its evidence links, and in the session file the round-log row, the Open list, and the coverage list. Each `DECIDED` decision puts the decisions that depend on it on the frontier. An answer can also add, remove, or reorganize branches.
 8. Start the next round with the DECIDED block from the Format section, then ask the new frontier.
 
 In the round log, record the answer as the user gave it. If the option wording is no longer available, write "option wording not in this file" instead of reconstructing it.
@@ -105,19 +126,19 @@ a. <choice, as how you would carry it out> (<confidence>)
 b. <choice, as how you would carry it out> (<confidence>)
 Recommendation: <recommended decision with a factual explanation>
 
-<example answer line> · ./docs/decision-maps/<NNN>-<idea-slug>.md
+<example answer line> · ./docs/explorations/EXPLORATION-<NNN>-<topic-slug>/
 ```
 
 - **Standalone questions.** Write every question so it makes sense read alone, as if the user had never seen the earlier rounds. Name the thing being decided, the layer it belongs to, the earlier decisions it rests on, and why it matters now. State each choice in full.
 - This holds for every question: first asks, re-asks, follow-ups, reopened decisions, questions added from research, and later passes over the Open list. Never point to a question by its number, ID, or title alone, as in "Q3 again", "same as B1", or "the hosting one". An ID goes beside the sentence, never in place of it.
 - Write decided choices in words too. A reader can't tell what "B1: DECIDED b" chose without the original question. "B1 Server stack: DECIDED Node.js with Fastify on Fly.io" says it.
-- In the first round of a session, replace the DECIDED block with a `CARRIED FROM THE MAP` block. It lists the existing map's decisions this exploration relies on, and any flagged conflicts. Skip the block when there is no existing map.
-- Number questions from 1 each round. Letter the choices (a, b, c) and follow each with its confidence, from 0 to 100, that it is the right decision given what is decided and known.
+- In the first round of a session, replace the DECIDED block with a `CARRIED FROM EARLIER SESSIONS` block. It lists the earlier decisions and ADRs this session relies on, in words with their full IDs, and any flagged conflicts. Skip the block when nothing is carried.
+- Number questions from 1 each round. Letter the choices (a, b, c) and follow each with its confidence, from 0 to 100, that it is the right decision given what is decided and known. A question about facts only the user holds, such as their budget, time, or goals, gets no confidence and no recommendation. Every other question carries scores. A question you can't score without pending research waits for it, as the Research section describes.
 - Ask one decision per question. Split a question that needs a choice and a value, or two choices, into separate questions.
 - Offer concrete choices even for open questions. The user may answer outside them.
 - Recommend only a choice scoring above 90. When no choice clears 90, the question is missing something: a fact to research, a dependency to ask first, or the goal or constraint behind it to ask instead.
 - When the decision rests on the user's taste, budget, or curiosity, give no recommendation. Give the facts that decide it, and your lean, labeled as a lean.
-- Base every recommendation on facts from research, as the Research section describes. Name a fact's source briefly in the question. Its full citation goes in Part 2 of the map.
+- Base every recommendation on facts from research, as the Research section describes. Name a fact's source briefly in the question. Its full citation goes in the session file's evidence.
 - Explain each choice as how you would carry it out, as if the user had asked "how would you do it?". State the steps and their consequences.
 - Use a table to compare numbers across choices, such as costs or limits.
 - End each round with an example answer line and the decision map's path.
@@ -164,7 +185,7 @@ When the user cannot decide, for whatever reason, stay on that decision until th
 
 ## Recap
 
-End the exploration with the recap at the top of the decision map file. Refresh it whenever the status changes:
+End the exploration with the recap in the session file's status. Refresh it whenever the status changes:
 
 ```
 REFINED IDEA
@@ -180,9 +201,24 @@ OPEN CHECKS
 
 If the user disputes a line, set that decision back to `OPEN`, add it to the Open list, and resume the rounds.
 
+## Glossary and ADRs
+
+Once the user accepts the recap, every decision of the session is settled. Hand them over in this order, before the session closes:
+
+1. **The glossary skill**, whenever the session introduces or refines a domain concept. Give it the session folder and the IDs of the `DECIDED` decisions.
+2. **The adr skill**, with the same folder and IDs. It runs the three gates and proposes ADRs for the decisions that pass.
+
+Pass only `DECIDED` decisions, never an open question, a deferral, or an open check. A deferral is marked `DECIDED` but settles nothing yet, so leave its ID out. Each skill shows its proposal and writes only what the user approves. When the adr skill reports a new ADR, add its ID to the decision's ADR field in its scope file.
+
+If either skill is unavailable, don't write the glossary or the ADRs yourself. List the candidate terms and decisions under Open in the session file, and tell the user which skill would handle them.
+
 ## Next step
 
-Once the user accepts the recap, offer the next steps. Start none without their go-ahead.
+Once the glossary diff and the ADRs are approved or declined, offer the next steps. Start none without their go-ahead.
 
-1. **Optional research.** Offer to research the whole decision map in depth with a research skill, if one is available, and to write the findings into Part 2 of the map. The plan can then use those sourced facts.
-2. **Planning.** Offer to turn the recap into epics and issues, using the user's own planning skill or an existing one they choose. If the exploration was used on its own, the map file is the document they can plan from.
+1. **Optional research.** Offer to research the whole decision map in depth with a research skill, if one is available, and to write the findings into the session file's evidence. The plan can then use those sourced facts.
+2. **Planning.** Offer to turn the recap into epics and issues, using the user's own planning skill or an existing one they choose. If the exploration was used on its own, the session folder holds what they can plan from.
+
+## Old patterns
+
+Earlier versions of this skill wrote one map per idea as a single file, either `decision-map.md` in the `docs` folder or `<NNN>-<idea-slug>.md` in `docs/decision-maps`. When such a file exists, treat it as a closed session that new sessions can build on. Offer to move it to `./docs/explorations/EXPLORATION-<NNN>-<idea-slug>/EXPLORATION-<NNN>.md`, keeping its number when it has one and taking the next free number otherwise.

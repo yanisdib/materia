@@ -1,10 +1,18 @@
 # Coverage checklists
 
-Pick the checklist for the idea's type, and combine checklists when the idea spans more than one. Each line is a dimension that needs at least one `DECIDED` decision in the map. Add dimensions specific to the idea. Drop a dimension only when the user explicitly says it does not apply, and record that as a decision.
+Pick the checklist for the idea's type, and combine checklists when the idea spans more than one. Each checklist also names its **scopes**. A scope groups dimensions, and each scope with a decision gets its own scope file, `EXPLORATION-<NNN>-<scope>.md`. Use these scope names exactly, so sessions stay comparable. Each line is a dimension that needs at least one `DECIDED` decision in the map. Add dimensions specific to the idea. Drop a dimension only when the user explicitly says it does not apply, and record that as a decision.
 
 ## Software product
 
 Cover every layer: the frontend, the backend, the infrastructure, the data, and what connects them. Each layer gets its own decisions, even when one platform or vendor spans several.
+
+Scopes:
+
+- `functional`: problem and users, scope, analytics, accessibility and language, support and documentation.
+- `architecture`: architecture, frontend, backend, data, infrastructure, integrations, performance and scale.
+- `security`: identity, security and privacy.
+- `operations`: quality, operations.
+- `business`: cost and business, delivery.
 
 - **Problem and users**: target users, the problem solved, the success metric.
 - **Scope**: what v1 includes, what is explicitly out.
@@ -27,6 +35,8 @@ Cover every layer: the frontend, the backend, the infrastructure, the data, and 
 
 ## Business or service
 
+Scopes: `offer` for customer and offer, `market` for market and channels, `operations` for operations, team, and milestones, `finance` for money and legal.
+
 - **Customer**: segment, problem, willingness to pay.
 - **Offer**: what is sold, what is out.
 - **Market**: size, competitors, positioning.
@@ -39,6 +49,8 @@ Cover every layer: the frontend, the backend, the infrastructure, the data, and 
 
 ## Research, content, or learning project
 
+Scopes: `question` for question or goal, scope, and audience, `method` for sources and methods and review, `delivery` for format, distribution, and schedule.
+
 - **Question or goal**: what it answers, for whom.
 - **Scope**: what is in and out.
 - **Sources and methods**: where facts come from, how they are checked.
@@ -49,6 +61,8 @@ Cover every layer: the frontend, the backend, the infrastructure, the data, and 
 - **Schedule**: milestones and deadline.
 
 ## Plan or process change
+
+Scopes: `goal` for goal, current state, and people, `process` for steps and tools, `rollout` for rollout and risks.
 
 - **Goal**: the outcome and how it is measured.
 - **Current state**: what happens today, and what breaks.
