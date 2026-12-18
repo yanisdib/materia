@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Gates What/Why spec files against references/spec-template.md. Every ambiguity and traceability rule
 // is an ERROR, so a spec that leaves room for an implementer's assumption fails deterministically.
-// It reads only the specs, their contract (a decision map), docs/adr/ and the glossary; it writes nothing.
+// It reads only the specs, their contract (an exploration session folder, or an older single-file decision map),
+// docs/adr/ and the glossary; it writes nothing.
 // Zero dependencies, Node >= 18. Usage: check-spec.mjs [--root <dir>] specs/001-name.md [...]
 import fs from "node:fs";
 import path from "node:path";
@@ -155,9 +156,10 @@ export function avoidedTerms(read) {
   return avoid;
 }
 
-// A decision-map entry is settled only when its heading says DECIDED: "#### B0 Client stack: DECIDED".
+// A decision entry is settled only when its heading says DECIDED: "### B0 Client stack: DECIDED" in a session's
+// scope file, or "#### B0 Client stack: DECIDED" in an older decision map.
 export function mapDecision(map, id) {
-  const m = map.match(new RegExp(`^####\\s+${escape(id)}\\b.*?:\\s*([A-Z]+)\\s*$`, "m"));
+  const m = map.match(new RegExp(`^#{3,4}\\s+${escape(id)}\\b.*?:\\s*([A-Z]+)\\s*$`, "m"));
   return m ? m[1] : null;
 }
 
@@ -179,6 +181,15 @@ export function checkSpec(source, opts = {}) {
         return null;
       }
     });
+  const list =
+    opts.list ??
+    ((p) => {
+      try {
+        return fs.readdirSync(path.join(root, p));
+      } catch {
+        return null;
+      }
+    });
   const fm = parseFrontmatter(source);
   if (!fm) {
     err("SP01", 1, "missing YAML frontmatter between --- lines");
@@ -192,8 +203,20 @@ export function checkSpec(source, opts = {}) {
   if (f.spec && !/^\d{3}$/.test(String(f.spec))) err("SP01", 2, `spec "${f.spec}" must be three digits, such as 001`);
   if (f.status && !STATUSES.includes(f.status)) err("SP01", 2, `status "${f.status}" must be one of ${STATUSES.join(", ")}`);
   const contract = typeof f.contract === "string" ? f.contract : "";
-  const contractText = contract ? read(contract) : null;
-  if (contract && contractText === null) err("SP01", 2, `contract ${contract} not found; a spec translates a decision map, so settle the decisions first`);
+  // A session folder's decisions live in its scope files; an older decision map is one file.
+  const contractDir = contract && (contract.endsWith("/") || list(contract)) ? contract.replace(/\/*$/, "/") : "";
+  const contractFiles = new Map();
+  if (contractDir) {
+    for (const name of list(contractDir.slice(0, -1)) ?? []) {
+      const t = name.endsWith(".md") ? read(contractDir + name) : null;
+      if (t !== null) contractFiles.set(contractDir + name, t);
+    }
+  } else if (contract) {
+    const t = read(contract);
+    if (t !== null) contractFiles.set(contract, t);
+  }
+  const contractText = contractFiles.size ? [...contractFiles.values()].join("\n") : null;
+  if (contract && contractText === null) err("SP01", 2, `contract ${contract} not found; a spec translates an exploration session, so settle the decisions first`);
   if (opts.file) {
     const name = path.basename(opts.file);
     const m = name.match(FILE_NAME);
@@ -310,10 +333,16 @@ export function checkSpec(source, opts = {}) {
     if (refs.length === 0) err("SP11", dec.start, `D${d.n} cites no source; a spec translates settled decisions and decides nothing`);
     for (const ref of refs) {
       const [file, anchor] = ref.split("#");
-      if (file === contract) {
-        if (!anchor) err("SP11", dec.start, `D${d.n} cites the contract without a decision id, such as ${contract}#B0`);
+      const inContract = file === contract || (contractDir && (file.startsWith(contractDir) || file + "/" === contractDir));
+      if (inContract) {
+        if (!anchor) err("SP11", dec.start, `D${d.n} cites the contract without a decision id, such as ${contractDir ? "its scope file" : contract}#B0`);
         else if (contractText !== null) {
-          const state = mapDecision(contractText, anchor);
+          const own = contractFiles.has(file) ? contractFiles.get(file) : file === contract || file + "/" === contractDir ? contractText : null;
+          if (own === null) {
+            err("SP11", dec.start, `D${d.n} cites ${file}, which does not exist`);
+            continue;
+          }
+          const state = mapDecision(own, anchor);
           if (!state) err("SP11", dec.start, `D${d.n} cites ${anchor}, which the contract does not define`);
           else if (state !== "DECIDED") err("SP11", dec.start, `D${d.n} cites ${anchor}, which the contract marks ${state}; only a DECIDED entry is settled`);
         }
@@ -322,7 +351,7 @@ export function checkSpec(source, opts = {}) {
         const adr = read(file);
         if (adr === null) err("SP11", dec.start, `D${d.n} cites ${file}, which does not exist`);
         else if (UNSETTLED_ADR.test(adrStatus(adr))) err("SP11", dec.start, `D${d.n} cites ${file}, whose status is "${adrStatus(adr)}"; cite an accepted ADR`);
-      } else err("SP11", dec.start, `D${d.n} cites "${ref}"; a source is the contract (${contract || "the decision map"}) or an ADR under ${ADR_DIR}`);
+      } else err("SP11", dec.start, `D${d.n} cites "${ref}"; a source is the contract (${contract || "the exploration session"}) or an ADR under ${ADR_DIR}`);
     }
   }
 
@@ -369,7 +398,8 @@ export function checkSpec(source, opts = {}) {
     if (/^\s*(```|~~~)/.test(line)) err("SP16", n, "fenced block in the spec; a What/Why spec holds no code, schemas or diagrams");
     for (const m of line.matchAll(REPO_PATH)) {
       const p = m[1];
-      if (p === contract || p.startsWith(ADR_DIR) || p === GLOSSARY || p.startsWith("specs/") || p.startsWith("docs/decision-maps/")) continue;
+      if (p === contract || (contractDir && p.startsWith(contractDir)) || p.startsWith(ADR_DIR) || p === GLOSSARY || p.startsWith("specs/")) continue;
+      if (p.startsWith("docs/explorations/") || p.startsWith("docs/decision-maps/")) continue;
       err("SP16", n, `names ${p}; a What/Why spec leaves files and structure to the implementer`);
     }
   }

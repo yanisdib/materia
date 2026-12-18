@@ -19,7 +19,7 @@ Each spec is one file at `specs/<nnn>-<kebab-case-name>.md`, such as `specs/014-
 spec: 014                                        # matches the file name's prefix
 title: Revocable sessions
 status: draft                                    # draft | ready
-contract: docs/decision-maps/002-auth-rewrite.md # the decision map this spec translates
+contract: docs/explorations/EXPLORATION-002-auth-rewrite/ # the exploration session this spec translates
 depends_on: [013]                                # specs that must land first; [] when none
 ---
 ```
@@ -33,14 +33,14 @@ Six, in this order:
 | `## Why` | The problem, who has it, what is true today, and the outcome that shows it is solved, in five sentences or fewer. | Background the contract already holds. |
 | `## Scope` | `In scope` and `Out of scope` lists. Out of scope names the adjacent work this spec does not do, and the behavior that stays unchanged. | Open lists and vague breadth. |
 | `## What` | `AC1`, `AC2`, … in EARS or Given/When/Then, each ending with the decisions it translates: `(D1, D3)`. Every observable behavior, failure, edge case and limit the decisions settle. | How the code achieves it: no files, functions, schemas, code or diagrams. |
-| `## Decisions` | A table of `D1`, `D2`, … with the decision, its source and the alternative it rejected. A source is the contract with a decision id, such as `docs/decision-maps/002-auth-rewrite.md#A2`, or an ADR under `docs/adr/`. Write `none recorded` when no alternative was named. One decision is one row, citing every source that settles it. A decision that only fixes how, such as a datastore or library, is not a row: its ADR binds through `## Constraints`. | Any decision the spec makes itself. |
+| `## Decisions` | A table of `D1`, `D2`, … with the decision, its source and the alternative it rejected. A source is the scope file of the contract that holds the decision, with its id, such as `docs/explorations/EXPLORATION-002-auth-rewrite/EXPLORATION-002-security.md#A2`, or an ADR under `docs/adr/`. For an older single-file decision map, such as `docs/decision-maps/002-auth-rewrite.md`, the source is that file with the id. Write `none recorded` when no alternative was named. One decision is one row, citing every source that settles it. A decision that only fixes how, such as a datastore or library, is not a row: its ADR binds through `## Constraints`. | Any decision the spec makes itself. |
 | `## Constraints` | The read-only rule below, listing `GLOSSARY.md` and every ADR the decisions cite. Copy it as written. | Anything else. |
 | `## Open questions` | Each gap the sources do not settle, in their own words where they have them, with what it blocks. `None.` when none remain. | A gap you closed yourself. |
 
 The constraints block, with the list filled in:
 
 ```markdown
-Read-only: `GLOSSARY.md`, `docs/adr/0007-session-tokens.md`.
+Read-only: `GLOSSARY.md`, `docs/adr/ADR-007-session-tokens.md`.
 
 Implement within these, and never edit them. If a technical blocker that no source foresaw invalidates an assumption in one of them, pause, propose an ADR amendment with the evidence, and continue only once the amendment is accepted.
 ```
@@ -68,7 +68,7 @@ One criterion says one observable thing, with one reading, and the number where 
 spec: 014
 title: Revocable sessions
 status: ready
-contract: docs/decision-maps/002-auth-rewrite.md
+contract: docs/explorations/EXPLORATION-002-auth-rewrite/
 depends_on: []
 ---
 
@@ -104,15 +104,15 @@ AC6. THE SYSTEM SHALL write no full token to a log line, an error message or a t
 
 | ID | Decision | Source | Rejected, and why |
 |---|---|---|---|
-| D1 | Sessions are opaque 32-byte random tokens, hex-encoded | docs/adr/0007-session-tokens.md | JWTs: revocation is not instant |
-| D2 | A session expires 14 days after creation | docs/adr/0007-session-tokens.md | Sliding expiry: a stolen session would never lapse |
-| D3 | All of a user's sessions can be revoked in one operation | docs/decision-maps/002-auth-rewrite.md#A2 | Revoking one at a time: a breach needs every session ended |
-| D4 | A store failure fails closed | docs/decision-maps/002-auth-rewrite.md#A3 | Failing open: a stolen token would work during an outage |
-| D5 | Logs identify a session by user id and a 6-character token prefix | docs/decision-maps/002-auth-rewrite.md#A4 | none recorded |
+| D1 | Sessions are opaque 32-byte random tokens, hex-encoded | docs/adr/ADR-007-session-tokens.md | JWTs: revocation is not instant |
+| D2 | A session expires 14 days after creation | docs/adr/ADR-007-session-tokens.md | Sliding expiry: a stolen session would never lapse |
+| D3 | All of a user's sessions can be revoked in one operation | docs/explorations/EXPLORATION-002-auth-rewrite/EXPLORATION-002-security.md#A2 | Revoking one at a time: a breach needs every session ended |
+| D4 | A store failure fails closed | docs/explorations/EXPLORATION-002-auth-rewrite/EXPLORATION-002-security.md#A3 | Failing open: a stolen token would work during an outage |
+| D5 | Logs identify a session by user id and a 6-character token prefix | docs/explorations/EXPLORATION-002-auth-rewrite/EXPLORATION-002-security.md#A4 | none recorded |
 
 ## Constraints
 
-Read-only: `GLOSSARY.md`, `docs/adr/0007-session-tokens.md`.
+Read-only: `GLOSSARY.md`, `docs/adr/ADR-007-session-tokens.md`.
 
 Implement within these, and never edit them. If a technical blocker that no source foresaw invalidates an assumption in one of them, pause, propose an ADR amendment with the evidence, and continue only once the amendment is accepted.
 

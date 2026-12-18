@@ -9,7 +9,7 @@ import { adrStatus, avoidedTerms, checkSpec, covered, main, mapDecision, parseFr
 const TEMPLATE = fs.readFileSync(new URL("../references/spec-template.md", import.meta.url), "utf8");
 const GOOD = TEMPLATE.split("## Filled example")[1].match(/````markdown\n([\s\S]*?)\n````/)[1];
 
-const CONTRACT = `# Decision map: auth rewrite
+const CONTRACT = `# EXPLORATION-002: security decisions
 
 #### A2 Revoke all: DECIDED
 
@@ -21,13 +21,24 @@ const CONTRACT = `# Decision map: auth rewrite
 `;
 const ADR = "# ADR 0007: Opaque session tokens in Redis\n\nStatus: accepted\n";
 const GLOSSARY = "# Auth\n\n## Language\n\n**Session**:\nA signed-in period for one user on one device.\n_Avoid_: login, auth session\n";
+const SESSION = "docs/explorations/EXPLORATION-002-auth-rewrite/";
+const SCOPE = `${SESSION}EXPLORATION-002-security.md`;
 const FILES = {
-  "docs/decision-maps/002-auth-rewrite.md": CONTRACT,
-  "docs/adr/0007-session-tokens.md": ADR,
+  [`${SESSION}EXPLORATION-002.md`]: "# EXPLORATION-002: auth rewrite\n\n- **State:** closed\n",
+  [SCOPE]: CONTRACT.replace(/^####/gm, "###"),
+  "docs/adr/ADR-007-session-tokens.md": ADR,
   "GLOSSARY.md": GLOSSARY,
 };
 const reader = (extra = {}) => (p) => ({ ...FILES, ...extra })[p] ?? null;
-const run = (text, o = {}) => checkSpec(text, { read: reader(), specNumbers: ["013", "014"], ...o });
+// Lists a folder from the fixture files, as readdir would.
+const lister = (extra = {}) => (dir) => {
+  const prefix = dir.replace(/\/*$/, "/");
+  const names = Object.entries({ ...FILES, ...extra })
+    .filter(([p, t]) => t !== null && p.startsWith(prefix) && !p.slice(prefix.length).includes("/"))
+    .map(([p]) => p.slice(prefix.length));
+  return names.length ? names : null;
+};
+const run = (text, o = {}) => checkSpec(text, { read: reader(), list: lister(), specNumbers: ["013", "014"], ...o });
 const errs = (text, o) => run(text, o).filter((f) => f.level === "ERROR").map((f) => f.rule);
 const setAc = (n, body) => GOOD.replace(new RegExp(`^AC${n}\\..*$`, "m"), `AC${n}. ${body}`);
 
@@ -45,7 +56,7 @@ test("SP01 wants spec, title, status and an existing contract", () => {
   assert.ok(errs(GOOD.replace("spec: 014", "spec: REQ-014")).includes("SP01"));
   assert.ok(errs(GOOD.replace("status: ready", "status: filed")).includes("SP01"));
   assert.ok(errs(GOOD.replace(/^contract: .*$/m, "")).includes("SP01"));
-  assert.ok(errs(GOOD, { read: reader({ "docs/decision-maps/002-auth-rewrite.md": null }) }).includes("SP01"));
+  assert.ok(errs(GOOD, { read: reader({ [SCOPE]: null, [`${SESSION}EXPLORATION-002.md`]: null }), list: () => null }).includes("SP01"));
 });
 
 test("SP02 wants <nnn>-<kebab-name>.md matching the spec number", () => {
@@ -102,13 +113,25 @@ test("SP10 traces criteria to decisions in both directions", () => {
 });
 
 test("SP11 accepts only settled sources", () => {
-  assert.ok(errs(GOOD.replace("#A3", "#A5")).includes("SP11"), "an OPEN decision-map entry");
+  assert.ok(errs(GOOD.replace("#A3", "#A5")).includes("SP11"), "an OPEN entry");
   assert.ok(errs(GOOD.replace("#A3", "#A9")).includes("SP11"), "an entry the contract lacks");
-  assert.ok(errs(GOOD.replace("docs/decision-maps/002-auth-rewrite.md#A3", "docs/decision-maps/002-auth-rewrite.md")).includes("SP11"), "no decision id");
-  assert.ok(errs(GOOD, { read: reader({ "docs/adr/0007-session-tokens.md": "# ADR\n\nStatus: proposed\n" }) }).includes("SP11"), "a proposed ADR");
-  assert.ok(errs(GOOD, { read: reader({ "docs/adr/0007-session-tokens.md": "---\nstatus: superseded by ADR-0012\n---\n# ADR\n" }) }).includes("SP11"), "a superseded ADR");
-  assert.ok(errs(GOOD.replace("| docs/decision-maps/002-auth-rewrite.md#A4 |", "| user, 2026-12-18 |")).includes("SP11"), "a source that is neither");
+  assert.ok(errs(GOOD.replace(`${SCOPE}#A3`, SCOPE)).includes("SP11"), "no decision id");
+  assert.ok(errs(GOOD, { read: reader({ "docs/adr/ADR-007-session-tokens.md": "# ADR\n\nStatus: proposed\n" }) }).includes("SP11"), "a proposed ADR");
+  assert.ok(errs(GOOD, { read: reader({ "docs/adr/ADR-007-session-tokens.md": "---\nstatus: superseded by ADR-0012\n---\n# ADR\n" }) }).includes("SP11"), "a superseded ADR");
+  assert.ok(errs(GOOD.replace(`| ${SCOPE}#A4 |`, "| user, 2026-12-18 |")).includes("SP11"), "a source that is neither");
   assert.ok(errs(GOOD.replace("| D2 |", "| D7 |")).includes("SP11"), "a gap in the numbering");
+});
+
+test("SP11 finds a decision in the session's scope file, or anywhere in the session folder", () => {
+  assert.ok(errs(GOOD.replace(`${SCOPE}#A3`, `${SESSION}EXPLORATION-002-functional.md#A3`)).includes("SP11"), "a scope file that does not exist");
+  assert.deepEqual(errs(GOOD.replace(`${SCOPE}#A3`, `${SESSION}#A3`)), [], "the session folder with an id");
+});
+
+test("an older single-file decision map still works as the contract", () => {
+  const MAP = "docs/decision-maps/002-auth-rewrite.md";
+  const legacy = GOOD.replace(`contract: ${SESSION}`, `contract: ${MAP}`).replaceAll(SCOPE, MAP);
+  assert.deepEqual(run(legacy, { read: reader({ [MAP]: CONTRACT }), list: () => null }), []);
+  assert.ok(errs(legacy.replace(`${MAP}#A3`, `${MAP}#A5`), { read: reader({ [MAP]: CONTRACT }), list: () => null }).includes("SP11"));
 });
 
 test("SP12 wants a bounded scope", () => {
@@ -129,7 +152,7 @@ test("SP14 rejects a word the glossary says to avoid", () => {
 
 test("SP15 wants the read-only list and the amendment rule", () => {
   assert.ok(errs(GOOD.replace("Read-only: `GLOSSARY.md`, ", "Read-only: ")).includes("SP15"));
-  assert.ok(errs(GOOD.replace(", `docs/adr/0007-session-tokens.md`.", ".")).includes("SP15"));
+  assert.ok(errs(GOOD.replace(", `docs/adr/ADR-007-session-tokens.md`.", ".")).includes("SP15"));
   assert.ok(errs(GOOD.replace("propose an ADR amendment", "ask someone")).includes("SP15"));
 });
 

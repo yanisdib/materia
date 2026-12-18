@@ -1,13 +1,13 @@
 ---
 name: specification
-description: Translate settled decisions from a decision map and the ADRs into lean What/Why specs under specs/, such as specs/001-revocable-sessions.md, each tracing every acceptance criterion to the decision it comes from, with GLOSSARY.md and docs/adr/ treated as read-only constraints. A bundled check fails any spec that holds an open question, an ambiguous word, an untraced criterion or implementation detail. Use when the user asks to write specs or a specification, or to turn a decision map, contract or ADRs into specs for agents or the team.
+description: Turn the settled decisions of an exploration session and the ADRs into short What/Why specs under specs/, where every acceptance criterion cites its decision and a bundled check fails any open question, vague word, untraced criterion or implementation detail. Use when the user asks to write specs or a specification, or to turn an exploration session, decision map, contract or ADRs into specs for agents or the team.
 ---
 
 Translate decisions that are already settled into specs that say **what** a change must do and **why**. A spec decides nothing, and says nothing about **how**: no files, functions, schemas, code or steps. Those are the implementer's to choose, within the constraints.
 
 ## Guardrails
 
-- **Reads**: the contract, which is the decision map under `docs/decision-maps/` the specs translate; `GLOSSARY.md`, with any glossary `GLOSSARY-MAP.md` links; `docs/adr/`; and the existing specs under `specs/`, to number and avoid overlap. Nothing else.
+- **Reads**: the contract, which is the exploration session the specs translate: a folder such as `docs/explorations/EXPLORATION-002-auth-rewrite/`, whose scope files hold the decisions, or an older single-file decision map under `docs/decision-maps/`; `GLOSSARY.md`, with any glossary `GLOSSARY-MAP.md` links; `docs/adr/`; and the existing specs under `specs/`, to number and avoid overlap. Nothing else.
 - **Writes**: spec files under `specs/`, and nothing else. Never edit the contract, an ADR, the glossary, the code or an agent instructions file.
 - **Read-only constraints**: `GLOSSARY.md` and `docs/adr/` bind every spec and every implementer. When an unforeseen technical blocker invalidates an assumption in one of them, pause. Propose an ADR amendment to the user: the ADR, the assumption, the evidence, the amended text, and the specs it affects. The user amends the ADR; you never write it. Continue only once the amended ADR is in `docs/adr/`. Every spec carries this rule in its `## Constraints`.
 - **Settled only**: a criterion translates a `DECIDED` entry of the contract or an accepted ADR. A gap those sources leave is an open question, never a choice you make.
@@ -29,7 +29,7 @@ Read [references/spec-template.md](references/spec-template.md) before step 4. I
 
 ### 1. Read the contract, the glossary and the ADRs
 
-Read the contract the user names, in full. With none named, list the decision maps in `docs/decision-maps/` and ask which one is the contract. With none there, stop: there is nothing settled to translate. Suggest settling the decisions first, with the exploration skill where it is installed.
+Read the contract the user names, in full: for a session folder, the session file and every scope file. With none named, list the closed sessions in `docs/explorations/`, and any decision maps in `docs/decision-maps/`, and ask which one is the contract. Skip a session still in progress: its decisions are not settled until it closes. With none there, stop: there is nothing settled to translate. Suggest settling the decisions first, with the exploration skill where it is installed.
 
 Then read `GLOSSARY.md` and every ADR the contract or the work touches. List each decision you will translate: its contract id or ADR path, what it settles, and the alternative it rejected.
 
