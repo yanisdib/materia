@@ -8,7 +8,7 @@
   },
   "repository": "https://github.com/yanisdib/materia",
   "license": "MIT",
-  "keywords": ["skills", "agents", "exploration", "commit", "git", "model-router", "subagents", "skill-authoring", "evidence", "research", "decision-record", "specs", "issues", "implementation-plan", "tickets"],
+  "keywords": ["skills", "agents", "exploration", "commit", "git", "model-router", "subagents", "skill-authoring", "evidence", "research", "specification", "specs", "spec-driven-development", "issues", "implementation-plan", "tickets"],
   "extensions": {
     "com.openai": {
       "hooks": "./hooks/codex.json"
