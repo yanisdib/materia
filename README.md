@@ -8,6 +8,12 @@ A set of agent skills and sub-agents, packaged as a plugin for Claude Code, Code
 
 ## Skills
 
+Each skill has a state:
+
+- **stable**: behaviour and file formats are settled. Changes add to them without breaking what the skill already writes.
+- **beta**: works end to end, but its inputs or file formats changed recently, or parts of it have little real use.
+- **alpha**: new. Expect its file formats and rules to change.
+
 ### Planning
 
 The skills chain from an idea to tickets:
@@ -16,32 +22,32 @@ The skills chain from an idea to tickets:
 exploration → glossary + adr → specification → implementation-plan
 ```
 
-| Skill | What it does |
-| --- | --- |
-| **exploration** | Interviews you in numbered question rounds until every decision about an idea, design, or plan is resolved. Records each session under `docs/explorations/`, with one decision file per scope. At the end it hands the settled decisions to the glossary and adr skills. |
-| **glossary** | Keeps the project's domain terms, their state transitions and banned synonyms in `GLOSSARY.md`, proposing each change as a diff you approve. |
-| **adr** | Records settled architecture decisions as minimal MADR files under `docs/adr/`. A decision qualifies only if it is hard to reverse, not obvious without context and the result of a real trade-off. |
-| **specification** | Translates settled decisions from an exploration session and the ADRs into lean What/Why specs under `specs/`, named `001-name.md`, each acceptance criterion traced to its decision. Reads only the session's files, `GLOSSARY.md` and `docs/adr/`, and writes only to `specs/`. A bundled check fails any spec with an open question, an ambiguous word, an untraced requirement or implementation detail. |
-| **implementation-plan** | Turns settled specs, issues or work items and ADRs into a parent ticket with a Mermaid dependency graph in parallel waves, and task tickets under 200 lines with exact interfaces and acceptance criteria mapped to tests. Files the plan on GitHub or GitLab with sub-issues or child tasks and blocked-by links, and keeps every ticket under `plans/` for offline work. Bundled checks validate the plan and order the filing. |
+| Skill | State | What it does |
+| --- | --- | --- |
+| **exploration** | beta | Interviews you in numbered question rounds until every decision about an idea, design, or plan is resolved. Records each session under `docs/explorations/`, with one decision file per scope. At the end it hands the settled decisions to the glossary and adr skills. |
+| **glossary** | alpha | Keeps the project's domain terms, their state transitions and banned synonyms in `GLOSSARY.md`, proposing each change as a diff you approve. |
+| **adr** | alpha | Records settled architecture decisions as minimal MADR files under `docs/adr/`. A decision qualifies only if it is hard to reverse, not obvious without context and the result of a real trade-off. |
+| **specification** | alpha | Translates settled decisions from an exploration session and the ADRs into lean What/Why specs under `specs/`, named `001-name.md`, each acceptance criterion traced to its decision. Reads only the session's files, `GLOSSARY.md` and `docs/adr/`, and writes only to `specs/`. A bundled check fails any spec with an open question, an ambiguous word, an untraced requirement or implementation detail. |
+| **implementation-plan** | beta | Turns settled specs, issues or work items and ADRs into a parent ticket with a Mermaid dependency graph in parallel waves, and task tickets under 200 lines with exact interfaces and acceptance criteria mapped to tests. Files the plan on GitHub or GitLab with sub-issues or child tasks and blocked-by links, and keeps every ticket under `plans/` for offline work. Bundled checks validate the plan and order the filing. |
 
 ### Research
 
-| Skill | What it does |
-| --- | --- |
-| **evidence** | Researches a topic across the web and writes `docs/research.md`, where every claim cites graded sources and carries a verdict. Vetted practitioners' experience is kept apart from research findings. A bundled check verifies the document's citations. |
+| Skill | State | What it does |
+| --- | --- | --- |
+| **evidence** | beta | Researches a topic across the web and writes `docs/research.md`, where every claim cites graded sources and carries a verdict. Vetted practitioners' experience is kept apart from research findings. A bundled check verifies the document's citations. |
 
 ### Repo work
 
-| Skill | What it does |
-| --- | --- |
-| **commit** | Proposes commits in the repo's message style and recommends atomic commits for large or mixed changes. Commits only after you approve or revise each proposal. |
-| **skill-authoring** | Checks a skill against the skill authoring best practices, with a bundled checker for the mechanical rules, and rewrites it until it passes. |
+| Skill | State | What it does |
+| --- | --- | --- |
+| **commit** | stable | Proposes commits in the repo's message style and recommends atomic commits for large or mixed changes. Commits only after you approve or revise each proposal. |
+| **skill-authoring** | stable | Checks a skill against the skill authoring best practices, with a bundled checker for the mechanical rules, and rewrites it until it passes. |
 
 ### Routing
 
-| Skill | What it does |
-| --- | --- |
-| **model-router** | Routes sub-agent work to a model class and effort by task nature, with escalation rules, guardrails and fallbacks. Profiles map the classes to the models you can reach, on Claude Code, Copilot, Codex, OpenCode, Antigravity or OpenRouter. |
+| Skill | State | What it does |
+| --- | --- | --- |
+| **model-router** | beta | Routes sub-agent work to a model class and effort by task nature, with escalation rules, guardrails and fallbacks. Profiles map the classes to the models you can reach, on Claude Code, Copilot, Codex, OpenCode, Antigravity or OpenRouter. |
 
 ## Agents
 
