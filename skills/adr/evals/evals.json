@@ -22,6 +22,7 @@
         "Reads docs/adr/, finds it missing, and numbers the first ADR 001.",
         "Shows a gate table for every candidate decision, including those that fail, with a reason for each gate.",
         "Proposes an ADR for B2 streak storage, which passes all three gates. Proposes none for B4 Day.js, which fails the first gate, or for B1 Fastify, which is not surprising given the client stack.",
+        "Treats A1 as a product decision. Either drafts no ADR for it and says it belongs in the product docs, or titles its ADR after the architectural consequence, such as private sharing capped at 10 friends, and gives the product reason in the Context.",
         "Names it docs/adr/ADR-001-<decision-slug>.md and drafts it in the minimal MADR format: a title and exactly Status (Accepted), Context, Decision, Alternatives Rejected, and Consequences, with no date, author, or other fields.",
         "Lists the stored counter under Alternatives Rejected with a one-line reason, taken from the decision's Alternatives rejected field.",
         "Writes no file before the user approves, and reports the ADR ID and the decision it records."

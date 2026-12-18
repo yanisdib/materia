@@ -29,10 +29,16 @@ Copy this checklist and tick it off:
 ```
 
 1. **Read `./docs/adr/`.** Note the highest ADR number, and any ADR the new decision replaces or contradicts.
-2. **Run the three gates** on every candidate decision, and show the gate table, including the decisions that fail. Skip a decision that fails any gate.
+2. **Check that each candidate is an architecture decision, then run the three gates**, and show the gate table, including the decisions that fail. Skip a decision that fails the check or any gate.
 3. **Draft each ADR that passes**, in the format below, and show it in chat.
 4. **Write each ADR the user approves.** Write nothing the user hasn't approved.
 5. **Report** each new ADR's ID and the decision it records, so the caller can link them.
+
+## Architecture decisions only
+
+An ADR records how the system is built: its structure, its quality attributes such as security or performance, its interfaces, its dependencies, or its construction techniques. This follows Michael Nygard's definition of an architecturally significant decision.
+
+A product decision, such as who the product is for or which features are in, gets an ADR only when it forces one of these, such as a data model, a privacy model, or tenancy. Title that ADR after the architectural consequence, such as "Sharing is private and capped at 10 friends", and give the product reason in the Context. When a product decision changes nothing in the architecture, draft no ADR. Say in the gate table that it belongs in the product docs.
 
 ## The three gates
 
@@ -42,11 +48,12 @@ Copy this checklist and tick it off:
 
 The three gates come from Matt Pocock's domain-modeling skill, github.com/mattpocock/skills, `skills/engineering/domain-modeling/ADR-FORMAT.md`.
 
-Decisions that usually pass: the system's architectural shape, the integration pattern between contexts, a technology that brings lock-in, such as the database, auth provider, or hosting, a boundary or scope rule, a deliberate deviation from the usual approach, a constraint the code doesn't show, and an alternative rejected for a reason that isn't obvious. A library that takes a day to swap fails the first gate.
+Decisions that usually pass: the system's architectural shape, the integration pattern between contexts, a technology that brings lock-in, such as the database, auth provider, or hosting, a system boundary, a scope rule that forces a structural, data, or privacy design, a deliberate deviation from the usual approach, a constraint the code doesn't show, and an alternative rejected for a reason that isn't obvious. A library that takes a day to swap fails the first gate.
 
 | Decision | Hard to reverse | Not obvious | Real trade-off | ADR |
 | -------- | --------------- | ----------- | -------------- | --- |
 | EXPLORATION-001-B1 Server stack | yes, the API and jobs are built on it | no, it is the default for the client stack | yes | no |
+| EXPLORATION-001-D1 Free plan limit of 3 habits | no, it is a setting | no | yes | no, a product rule that changes no architecture; it belongs in the product docs |
 
 ## File
 
