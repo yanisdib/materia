@@ -48,7 +48,7 @@ milestone: Auth v2             # the user's answer; leave the key out for none
 iteration: 42                  # GitLab iteration id; leave the key out for none
 labels: [plan, auth]
 sources:                       # every input the plan rests on
-  - specs/filed/014-session-store.md
+  - specs/014-session-store.md
 ---
 ```
 
@@ -86,7 +86,7 @@ branch: feat/004-t03-revoke-on-password-change
 pr_title: "feat(auth): revoke every session on password change"
 labels: [task, auth]
 sources:
-  - specs/filed/016-password-revocation.md
+  - specs/016-password-revocation.md
 ---
 ```
 
@@ -173,9 +173,9 @@ milestone: Auth v2
 labels: [plan, auth]
 sources:
   - docs/adr/0007-session-tokens.md
-  - specs/filed/014-session-store.md
-  - specs/filed/015-session-middleware.md
-  - specs/filed/016-password-revocation.md
+  - specs/014-session-store.md
+  - specs/015-session-middleware.md
+  - specs/016-password-revocation.md
 ---
 
 # Plan 004 — Revocable sessions
@@ -225,11 +225,11 @@ flowchart LR
 | Requirement | Source | Tasks |
 |---|---|---|
 | Opaque 32-byte hex tokens in Redis with a 14-day TTL | docs/adr/0007-session-tokens.md | T01 |
-| Revoke one session and revoke all of a user's sessions | specs/filed/014-session-store.md, AC3 to AC5 | T01 |
-| Login issues a session token; the middleware reads it | specs/filed/015-session-middleware.md | T02 |
-| JWTs stay valid during a two-week dual-read window | specs/filed/015-session-middleware.md | T02 |
-| A password change revokes every session before responding | specs/filed/016-password-revocation.md | T03 |
-| No token in any log line | specs/filed/014-session-store.md, AC7 | T01, T02, T03 |
+| Revoke one session and revoke all of a user's sessions | specs/014-session-store.md, AC3 to AC5 | T01 |
+| Login issues a session token; the middleware reads it | specs/015-session-middleware.md | T02 |
+| JWTs stay valid during a two-week dual-read window | specs/015-session-middleware.md | T02 |
+| A password change revokes every session before responding | specs/016-password-revocation.md | T03 |
+| No token in any log line | specs/014-session-store.md, AC7 | T01, T02, T03 |
 
 ## Definition of Done
 
@@ -251,9 +251,9 @@ None.
 ## Sources
 
 - `docs/adr/0007-session-tokens.md` — opaque tokens in Redis, the 14-day TTL; rejects JWTs.
-- `specs/filed/014-session-store.md` — the store's interface, key layout and criteria.
-- `specs/filed/015-session-middleware.md` — the middleware swap and the dual-read window.
-- `specs/filed/016-password-revocation.md` — revocation on password change and its failure mode.
+- `specs/014-session-store.md` — the store's interface, key layout and criteria.
+- `specs/015-session-middleware.md` — the middleware swap and the dual-read window.
+- `specs/016-password-revocation.md` — revocation on password change and its failure mode.
 ````
 
 ## Filled task
@@ -273,7 +273,7 @@ branch: feat/004-t03-revoke-on-password-change
 pr_title: "feat(auth): revoke every session on password change"
 labels: [task, auth]
 sources:
-  - specs/filed/016-password-revocation.md
+  - specs/016-password-revocation.md
   - docs/adr/0007-session-tokens.md
 ---
 
@@ -290,7 +290,7 @@ sources:
 | Decision | Source | Rejected, and why |
 |---|---|---|
 | Revoke every session, the current one included | docs/adr/0007-session-tokens.md | Keeping the current session: reason not recorded |
-| Revoke before the hash update commits | specs/filed/016-password-revocation.md | Revoking after the commit: a crash between the two leaves old tokens valid |
+| Revoke before the hash update commits | specs/016-password-revocation.md | Revoking after the commit: a crash between the two leaves old tokens valid |
 
 ## Feature map
 
@@ -405,7 +405,7 @@ Risk is high: this is the authentication path, and a bug either locks users out 
 
 ## Sources
 
-- `specs/filed/016-password-revocation.md` — the flow and the 503 on a revocation failure.
+- `specs/016-password-revocation.md` — the flow and the 503 on a revocation failure.
 - `docs/adr/0007-session-tokens.md` — revocation on password change.
 - `src/account/password.ts` — the current flow.
 ````

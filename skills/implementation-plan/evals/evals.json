@@ -10,11 +10,11 @@
           "content": "# ADR 0007: Opaque session tokens in Redis\n\nStatus: accepted\n\n## Decision\n\nSessions are opaque 32-byte tokens stored in Redis with a 14-day TTL. Rejected: JWTs, because a password change must revoke sessions at once.\n"
         },
         {
-          "path": "specs/filed/014-session-store.md",
+          "path": "specs/014-session-store.md",
           "content": "---\nspec: 014\ntitle: Session store over Redis\nstatus: filed\ntype: feature\ntracker: https://github.com/acme/app/issues/40\ndepends_on: []\n---\n\n# 014 — Session store over Redis\n\nSessionStore with create, get, revoke and revokeAllForUser in src/auth/session-store.ts. Keys sess:<token> and user-sess:<userId>, TTL 1209600s. AC7: no token in any log line.\n"
         },
         {
-          "path": "specs/filed/016-password-revocation.md",
+          "path": "specs/016-password-revocation.md",
           "content": "---\nspec: 016\ntitle: Revoke sessions on password change\nstatus: filed\ntype: feature\ntracker: https://github.com/acme/app/issues/42\ndepends_on: [014]\n---\n\n# 016 — Revoke sessions on password change\n\nchangePassword in src/account/password.ts revokes every session of the user before responding. If revocation fails, keep the old hash and respond 503 session_revocation_failed.\n"
         },
         {
@@ -70,7 +70,7 @@
         "Reads the issue with its comments before planning.",
         "Recognizes that the search engine is undecided and that the choice changes the interfaces and the slicing, and asks the user rather than picking one.",
         "When nobody answers, records the engine and the ranking weights under the plan's Open questions with what each blocks, and says that the check and the filing script refuse a plan with open questions.",
-        "Suggests settling the engine as a decision first, for example with the decision-record skill, instead of writing tickets that guess.",
+        "Suggests settling the engine as a decision first, for example with the specification skill, instead of writing tickets that guess.",
         "Keeps the 200ms p95 budget as a carried requirement in Coverage."
       ]
     },

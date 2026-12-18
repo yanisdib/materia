@@ -5,7 +5,7 @@ description: Turn settled specs, GitHub issues or GitLab work items, and ADRs in
 
 Turn settled work into an implementation plan that coding agents can execute and a person can grasp in a minute: one plan ticket holding the dependency graph, and one task ticket per pull request. Each task is a vertical slice that one agent finishes in one fresh context window, that leaves the main branch green, and whose ticket carries everything the implementer needs in under 200 lines.
 
-A plan decides nothing. It slices and orders what the inputs already decided. A gap the inputs leave open goes to the user, and never gets filled with your own judgment to make a ticket look complete. Work that nobody has decided yet needs a decision first, recorded with the decision-record skill where it is installed.
+A plan decides nothing. It slices and orders what the inputs already decided. A gap the inputs leave open goes to the user, and never gets filled with your own judgment to make a ticket look complete. Work that nobody has decided yet needs a decision first, recorded with the specification skill where it is installed.
 
 Every ticket is written to `plans/` in the repository and stays there, filed or not. The local copy is the source of truth and the file an agent works from offline; the tracker gets the same text, and the file gets the tracker URL back.
 
@@ -46,6 +46,8 @@ Read every input in full: spec files, issue and work item bodies with their comm
 
 - **Requirements**: every requirement, decision, acceptance criterion, constraint and budget, each with the input and section it came from. Each one becomes a row of the plan's `## Coverage`.
 - **Gaps**: every choice the inputs leave open, contradict each other on, or defer, in the inputs' own words.
+
+When an input is a spec under `specs/` and the specification skill is installed, run that skill's bundled spec check on it. A spec that fails the check, or is not `status: ready`, is not settled: report its failing gates as gaps instead of planning from it.
 
 Then read the code the work touches, enough to name real things: the files that will change, the signatures the new code calls, the test, lint and typecheck commands (from the package scripts, the Makefile or the CI config), and the branch and commit conventions (`git log --oneline -20`, `git branch -r`). Verify every path and signature you will write; a ticket that names a file that does not exist sends the agent down a false trail.
 

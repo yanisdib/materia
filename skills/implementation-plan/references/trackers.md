@@ -20,7 +20,7 @@ Look before you ask, so the interview offers real choices:
 
 ```sh
 git remote get-url origin
-ls -d specs specs/draft specs/filed docs/specs docs/adr docs/decisions adr doc/adr plans 2>/dev/null
+ls -d specs docs/specs docs/adr docs/decisions adr doc/adr plans 2>/dev/null
 ```
 
 GitHub, once `gh` is signed in:

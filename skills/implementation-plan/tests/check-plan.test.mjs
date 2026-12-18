@@ -143,7 +143,7 @@ test("IP01 wants the frontmatter keys", () => {
   assert.ok(has(check({ T03: (s) => rep(s, "branch: feat/004-t03-revoke-on-password-change\n", "") }), "IP01"));
   assert.ok(has(check({ plan: (s) => rep(s, "tracker_kind: github\n", "") }), "IP01"));
   assert.ok(has(check({ plan: (s) => s.replace(/^---[\s\S]*?\n---\n/, "") }), "IP01"));
-  assert.ok(has(check({ T02: (s) => rep(s, "sources:\n  - specs/filed/016-password-revocation.md\n  - docs/adr/0007-session-tokens.md\n", "") }), "IP01"));
+  assert.ok(has(check({ T02: (s) => rep(s, "sources:\n  - specs/016-password-revocation.md\n  - docs/adr/0007-session-tokens.md\n", "") }), "IP01"));
   assert.ok(!has(check({ T01: (s) => rep(s, "depends_on: []", "depends_on: []") }), "IP01"), "an empty depends_on is a value");
 });
 
