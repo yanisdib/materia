@@ -1,6 +1,6 @@
 ---
 name: skill-authoring
-description: Check a skill against the skill authoring best practices and rewrite it until it follows them, covering frontmatter, length, progressive disclosure, references, wording, scripts and portability. Use when creating, editing, or reviewing a skill or a SKILL.md file, or when another skill-making tool has just written one.
+description: Check a skill and its manifest against the skill authoring best practices with a bundled checker, and rewrite the skill until it passes. Use when creating, editing, or reviewing a skill or a SKILL.md file, or when another skill-making tool has just written one.
 ---
 
 Bring a skill in line with the skill authoring best practices: check every rule, fix what fails, and check again until it passes. The rules, with an ID, check and fix for each, are in [references/rules.md](references/rules.md). Read it in full before the audit.
@@ -35,7 +35,9 @@ It prints one line per finding, `LEVEL RULE file:line message`, and exits 1 when
 
 ### 2. Audit the manual rules
 
-Read the whole skill, bundled files included, and judge each **Manual** rule in `references/rules.md`. Record each failure with its rule ID, file and line, as the script does. Judge against the skill's own purpose: a fragile migration needs exact commands (C02), a review guide needs room for judgment.
+Start with the manifest: the frontmatter `description` and `agents/openai.yaml`, if the skill has one. Read them alone, as a person browsing skills would. They must say what the skill does, what it produces and where, and when to use it, in plain words free of AI slop (F08–F11, M01–M03). Rewrite them until they do.
+
+Then read the whole skill, bundled files included, and judge each **Manual** rule in `references/rules.md`. Record each failure with its rule ID, file and line, as the script does. Judge against the skill's own purpose: a fragile migration needs exact commands (C02), a review guide needs room for judgment.
 
 ### 3. Fix
 

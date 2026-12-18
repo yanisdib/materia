@@ -4,7 +4,8 @@ Each rule has an ID, the check, and the fix. **Script** rules are checked by `sc
 
 ## Contents
 
-- [Frontmatter](#frontmatter): F01–F09
+- [Frontmatter](#frontmatter): F01–F11
+- [Manifest](#manifest): M01–M03
 - [Body and files](#body-and-files): B01–B08
 - [Content](#content): C01–C09
 - [Scripts](#scripts): S01–S06
@@ -24,10 +25,24 @@ Each rule has an ID, the check, and the fix. **Script** rules are checked by `sc
 | F07 | `description` is 1–1,024 characters, with no XML tags. | Script | Cut it to what triggers the skill. |
 | F08 | `description` says what the skill does and when to use it, with the key terms, file types and phrases a user would say. | Script (needs "Use when"), Manual (specific) | Write `<What it does>. Use when <triggers>.` |
 | F09 | `description` is in third person or the imperative, never first or second person. It is injected into the system prompt. | Script | "Processes Excel files", or "Process Excel files". Not "I can help you" or "You can use this". |
+| F10 | `description` is concise: one sentence on what the skill does and what it produces, then one "Use when" sentence. It stays under 500 characters, because every installed skill's description loads into every session. | Script (length), Manual (two sentences) | Keep the job, the output and where it goes. Cut lists of internals, such as every section a file holds. |
+| F11 | `description` and the manifest are plain, literal prose with no AI slop: no hype or filler words, no dashes used as punctuation, no "not just X but Y", no trailing "-ing" clause that adds no fact, and no metaphor where a literal word exists. Lead with a verb that names the job. | Script (word list, dashes, "-ing" tail), Manual (literal) | Rewrite with the plain word: "use", not "leverage"; "checks", not "ensures robust validation". Name the output and its place, such as `docs/research.md`. |
 
 Good description: `Extract text and tables from PDF files, fill forms, merge documents. Use when working with PDF files or when the user mentions PDFs, forms, or document extraction.`
 
 Vague descriptions to replace: "Helps with documents", "Processes data", "Does stuff with files".
+
+Slop to replace: "A powerful, comprehensive toolkit that seamlessly streamlines your workflow", "Leverages AI to enhance documentation, ensuring quality". Both say nothing about the job or the output.
+
+## Manifest
+
+A skill's manifest is what a person or a harness reads to learn what the skill does: the frontmatter `description`, and `agents/openai.yaml` when the skill ships one. A harness such as Codex reads that file, and a repository that packages skills for such a harness gives every skill one.
+
+| ID | Rule | Check | Fix |
+|---|---|---|---|
+| M01 | When the repository gives its skills an `agents/openai.yaml`, this skill has one too, with `interface.display_name` and `interface.short_description`. | Script (when a sibling skill has one) | Add the file with both fields. |
+| M02 | `display_name` is the skill's name in plain words and sentence case, such as "Decision record", with no emoji. | Script (emoji), Manual | Write the name as a person would say it. |
+| M03 | `short_description` is one plain phrase under 64 characters that starts with a verb and names what the skill does or produces, such as "Turn settled decisions into specs and tracker issues". It follows F11, has no final period, and never addresses the reader. | Script (length, period, slop), Manual (intent) | Say the job and its result. Cut adjectives that don't change the meaning. |
 
 ## Body and files
 

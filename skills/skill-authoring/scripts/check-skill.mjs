@@ -20,6 +20,38 @@ const TIME_SENSITIVE = new RegExp(`\\b(before|after|until|since|as of|starting|f
 const FIRST_SECOND_PERSON = /(^|[^\w'])(I|I'm|I'll|me|my|we|our|you|your|you'll)(?=[^\w']|$)/;
 const XML_TAG = /<\/?[A-Za-z][\w-]*[^>]*>/;
 const LINKABLE = /\.(md|py|js|mjs|cjs|ts|sh|json|ya?ml|txt|csv|html)$/i;
+// Every installed description loads into every session, so a concise one costs less and reads faster.
+const DESCRIPTION_CONCISE = 500;
+// One short line in a skill list.
+const SHORT_DESCRIPTION_MAX = 64;
+// Hype and filler words that say nothing about the job (F11).
+const SLOP_WORDS = /\b(comprehensive|robust|seamless(ly)?|powerful|leverag(e|es|ing)|utiliz(e|es|ing)|streamlin(e|es|ing)|enhanc(e|es|ing)|effortless(ly)?|cutting-edge|state-of-the-art|best-in-class|delv(e|es|ing)|crucial|pivotal|vibrant|showcas(e|es|ing)|testament|underscor(e|es|ing)|foster(s|ing)?|landscape|holistic|synerg(y|ies)|empower(s|ing)?|unlock(s|ing)?|elevat(e|es|ing)|supercharg(e|es|ing)|game-changing|revolutioniz(e|es|ing)|ultimate|effortlessly)\b/i;
+const SLOP_DASH = /\s[—–-]\s|—|–/;
+const SLOP_NOT_JUST = /\bnot (just|only|merely)\b[^.]*\bbut\b/i;
+const SLOP_ING_TAIL = /,\s+(ensuring|enabling|allowing|making|helping|providing|empowering|highlighting|underscoring|showcasing|fostering|leveraging)\b/i;
+const EMOJI = /\p{Extended_Pictographic}/u;
+const SECOND_PERSON = /\b(you|your|you'll|yours)\b/i;
+
+function slop(text) {
+  const word = text.match(SLOP_WORDS);
+  if (word) return `the filler word "${word[0]}"`;
+  if (SLOP_DASH.test(text)) return "a dash used as punctuation";
+  if (SLOP_NOT_JUST.test(text)) return 'a "not just X but Y" construction';
+  const tail = text.match(SLOP_ING_TAIL);
+  if (tail) return `a trailing "${tail[1]}" clause`;
+  return null;
+}
+
+// Reads `key: value` pairs from agents/openai.yaml, at any indentation.
+function readManifest(file) {
+  const fields = {};
+  for (const [i, line] of fs.readFileSync(file, "utf8").split(/\r?\n/).entries()) {
+    const m = line.match(/^\s*([A-Za-z_]+):\s*(.*)$/);
+    if (!m || !m[2]) continue;
+    fields[m[1]] = { value: m[2].replace(/^(["'])(.*)\1$/, "$2"), line: i + 1 };
+  }
+  return fields;
+}
 
 function collector() {
   const out = [];
@@ -128,8 +160,37 @@ export function checkSkill(target) {
     if (!/\buse (this |it )?(when|whenever|for|to|before|after)\b/i.test(description)) warn("F08", sf, 3, 'description has no trigger clause such as "Use when ..."');
     const person = description.match(FIRST_SECOND_PERSON);
     if (person) warn("F09", sf, 3, `description uses first or second person ("${person[2]}"); write it in third person or the imperative`);
+    if (description.length > DESCRIPTION_CONCISE) warn("F10", sf, 3, `description is ${description.length} characters; keep it under ${DESCRIPTION_CONCISE}: the job, the output, and one "Use when" sentence`);
+    const found = slop(description);
+    if (found) warn("F11", sf, 3, `description has ${found}; use the plain, literal word`);
   }
   if (XML_TAG.test(name)) err("F02", sf, 2, "name contains an XML tag");
+
+  // Manifest
+  const manifestFile = path.join(skillDir, "agents", "openai.yaml");
+  const mf = rel(manifestFile);
+  if (fs.existsSync(manifestFile)) {
+    const fields = readManifest(manifestFile);
+    const display = fields.display_name;
+    const short = fields.short_description;
+    if (!display) warn("M01", mf, 1, "interface.display_name is missing");
+    else if (EMOJI.test(display.value)) warn("M02", mf, display.line, "display_name contains an emoji; write the skill's name in plain words");
+    if (!short) warn("M01", mf, 1, "interface.short_description is missing");
+    else {
+      const s = short.value;
+      if (s.length >= SHORT_DESCRIPTION_MAX) warn("M03", mf, short.line, `short_description is ${s.length} characters; keep it under ${SHORT_DESCRIPTION_MAX}`);
+      if (/\.$/.test(s)) warn("M03", mf, short.line, "short_description ends with a period; write it as a phrase");
+      if (SECOND_PERSON.test(s)) warn("M03", mf, short.line, "short_description addresses the reader; name the job instead");
+      const found = slop(s);
+      if (found) warn("M03", mf, short.line, `short_description has ${found}; use the plain, literal word`);
+    }
+  } else {
+    const parent = path.dirname(path.resolve(skillDir));
+    const siblings = fs.readdirSync(parent, { withFileTypes: true }).filter((e) => e.isDirectory() && e.name !== path.basename(path.resolve(skillDir)));
+    if (siblings.some((e) => fs.existsSync(path.join(parent, e.name, "agents", "openai.yaml")))) {
+      warn("M01", mf, 0, "sibling skills ship agents/openai.yaml but this skill has none");
+    }
+  }
 
   // Body
   const body = fm.lines.slice(fm.bodyStart);

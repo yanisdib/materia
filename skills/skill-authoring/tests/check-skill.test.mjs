@@ -45,6 +45,11 @@ const cases = {
   "ERROR F07": () => fixture(withSkill((s) => s.replace(/description: .*/, `description: ${"x".repeat(1025)} Use when x.`))),
   "WARN F08": () => fixture(withSkill((s) => s.replace(/description: .*/, "description: Formats demo files."))),
   "WARN F09": () => fixture(withSkill((s) => s.replace(/description: .*/, "description: I can help you format files. Use when formatting."))),
+  "WARN F10": () => fixture(withSkill((s) => s.replace(/description: .*/, `description: Formats demo files${", and more".repeat(50)}. Use when formatting.`))),
+  "WARN F11": () => fixture(withSkill((s) => s.replace(/description: .*/, "description: A powerful toolkit that formats demo files. Use when formatting."))),
+  "WARN M01": () => fixture({ ...GOOD, "agents/openai.yaml": 'interface:\n  display_name: "Demo"\n' }),
+  "WARN M02": () => fixture({ ...GOOD, "agents/openai.yaml": 'interface:\n  display_name: "Demo 🚀"\n  short_description: "Format demo files"\n' }),
+  "WARN M03": () => fixture({ ...GOOD, "agents/openai.yaml": 'interface:\n  display_name: "Demo"\n  short_description: "Helps you seamlessly format demo files."\n' }),
   "ERROR B01": () => fixture(withSkill((s) => s + "line\n".repeat(500))),
   "ERROR B02": () => fixture(withSkill((s) => s + "See [missing](references/missing.md).\n")),
   "WARN B03": () => fixture({ ...GOOD, "references/guide.md": "See [more](more.md).\n", "references/more.md": "x\n" }),
@@ -67,11 +72,22 @@ test("vendor names given as examples pass P01", () => {
 });
 
 test("B08 exempts agents/openai.yaml but no other unmentioned file", () => {
-  const meta = { ...GOOD, "agents/openai.yaml": "x: 1\n" };
+  const meta = { ...GOOD, "agents/openai.yaml": 'interface:\n  display_name: "Demo skill"\n  short_description: "Format demo files"\n' };
   assert.deepEqual(checkSkill(fixture(meta)), []);
   const res = checkSkill(fixture({ ...meta, "agents/other.yaml": "x: 1\n" }));
   assert.deepEqual(rules(res), ["WARN B08"]);
   assert.ok(res[0].file.endsWith(path.join("agents", "other.yaml")));
+});
+
+test("a plain manifest passes, and a missing one is flagged only when siblings have one", () => {
+  const plain = { ...GOOD, "agents/openai.yaml": 'interface:\n  display_name: "Demo skill"\n  short_description: "Format demo files"\n' };
+  assert.deepEqual(checkSkill(fixture(plain)), []);
+  const lone = fixture(GOOD);
+  assert.deepEqual(checkSkill(lone), []);
+  const sibling = path.join(path.dirname(lone), "other-skill", "agents");
+  fs.mkdirSync(sibling, { recursive: true });
+  fs.writeFileSync(path.join(sibling, "openai.yaml"), 'interface:\n  display_name: "Other"\n');
+  assert.deepEqual(rules(checkSkill(lone)), ["WARN M01"]);
 });
 
 test("fenced code is not scanned for prose rules", () => {
