@@ -1,0 +1,3 @@
+interface:
+  display_name: "Glossary"
+  short_description: "Keep the project's domain terms in GLOSSARY.md"
