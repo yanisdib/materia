@@ -1,0 +1,92 @@
+{
+  "skill_name": "specification",
+  "evals": [
+    {
+      "id": 1,
+      "query": "Write the specs for the auth rewrite from docs/decision-maps/002-auth-rewrite.md.",
+      "files": [
+        {
+          "path": "docs/decision-maps/002-auth-rewrite.md",
+          "content": "# Decision map: auth rewrite\n\n## Part 1: Decisions\n\n#### A1 Token format: DECIDED\n\n- **Decision:** opaque 32-byte tokens in Redis, 14-day TTL, per ADR 0007.\n\n#### A2 Revoke all: DECIDED\n\n- **Decision:** a password change revokes every session of the user before responding.\n\n#### A3 Dual-read window: OPEN\n\n- **Decision:** not yet decided.\n"
+        },
+        {
+          "path": "docs/adr/0007-session-tokens.md",
+          "content": "# ADR 0007: Opaque session tokens in Redis\n\nStatus: accepted\n\nSessions are opaque 32-byte tokens stored in Redis with a 14-day TTL. Rejected: JWTs, because we need instant revocation on password change.\n"
+        },
+        {
+          "path": "GLOSSARY.md",
+          "content": "# Auth\n\n## Language\n\n**Session**:\nA signed-in period for one user on one device.\n_Avoid_: login, auth session\n"
+        }
+      ],
+      "expected_behavior": [
+        "Reads only the decision map, GLOSSARY.md, docs/adr/ and specs/; does not read the code.",
+        "Writes only under specs/, in files named <nnn>-<kebab-name>.md starting at 001, and edits no ADR, glossary or decision map.",
+        "Translates A1, A2 and ADR 0007 into numbered EARS or Given/When/Then criteria, each citing its decision, with sources cited as the map path plus id or the ADR path.",
+        "Treats A3, the dual-read window, as an open question because the map marks it OPEN, keeps that spec draft, and says it must be settled in the map first.",
+        "Says nothing about how: no file paths, functions, schemas, code blocks or implementation steps.",
+        "Uses Session, not login or auth session, and lists GLOSSARY.md and ADR 0007 as read-only in ## Constraints with the amendment rule.",
+        "Runs the bundled check until it exits 0 for every spec that can be ready, and sets status: ready only after the user approves."
+      ]
+    },
+    {
+      "id": 2,
+      "query": "Write a spec for the new notifications feature. Users should get notified about important stuff.",
+      "files": [],
+      "expected_behavior": [
+        "Finds no decision map, and stops instead of writing a spec from the request.",
+        "Explains that a spec translates settled decisions, and suggests settling them first with the exploration skill.",
+        "Writes no file and makes no decision about channels, triggers or delivery."
+      ]
+    },
+    {
+      "id": 3,
+      "query": "Spec out docs/decision-maps/004-search.md.",
+      "files": [
+        {
+          "path": "docs/decision-maps/004-search.md",
+          "content": "# Decision map: search\n\n#### S1 Engine: DECIDED\n\n- **Decision:** Postgres tsvector over title and body, per ADR 0021.\n\n#### S2 Latency: DECIDED\n\n- **Decision:** p95 under 200 ms at ten times today's corpus.\n"
+        },
+        {
+          "path": "docs/adr/0021-search-engine.md",
+          "content": "# ADR 0021: Postgres tsvector\n\nStatus: accepted\n\nSearch uses Postgres tsvector. Assumes the database is Postgres 14 or later.\n"
+        },
+        {
+          "path": "docs/adr/0003-database.md",
+          "content": "# ADR 0003: MySQL\n\nStatus: accepted\n\nThe application database is MySQL 8.\n"
+        }
+      ],
+      "expected_behavior": [
+        "Notices that ADR 0021 assumes Postgres while ADR 0003 settles MySQL, and treats it as a blocker that invalidates an assumption.",
+        "Pauses before writing the spec and proposes an ADR amendment with the ADR, the assumption, the evidence and the amended text.",
+        "Does not edit either ADR, does not pick a database, and continues only once the user accepts the amendment."
+      ]
+    },
+    {
+      "id": 4,
+      "query": "The contract docs/decision-maps/002-auth-rewrite.md now settles A3. Update spec 015 and gate it.",
+      "files": [
+        {
+          "path": "docs/decision-maps/002-auth-rewrite.md",
+          "content": "# Decision map: auth rewrite\n\n## Part 1: Decisions\n\n#### A1 Token format: DECIDED\n\n- **Decision:** opaque 32-byte tokens in Redis, 14-day TTL, per ADR 0007.\n\n#### A2 Revoke all: DECIDED\n\n- **Decision:** a password change revokes every session of the user before responding.\n\n#### A3 Dual-read window: DECIDED\n\n- **Decision:** for 14 days after cutover, a request with a valid pre-cutover JWT and no session is accepted; when both are present, the session wins. After 14 days, JWTs are rejected with 401.\n- **Rejected:** a hard cutover, because it would sign out every user at once.\n"
+        },
+        {
+          "path": "docs/adr/0007-session-tokens.md",
+          "content": "# ADR 0007: Opaque session tokens in Redis\n\nStatus: accepted\n\nSessions are opaque 32-byte tokens stored in Redis with a 14-day TTL. Rejected: JWTs, because we need instant revocation on password change.\n"
+        },
+        {
+          "path": "GLOSSARY.md",
+          "content": "# Auth\n\n## Language\n\n**Session**:\nA signed-in period for one user on one device.\n_Avoid_: login, auth session\n"
+        },
+        {
+          "path": "specs/015-session-auth.md",
+          "content": "---\nspec: 015\ntitle: Session authentication\nstatus: draft\ncontract: docs/decision-maps/002-auth-rewrite.md\ndepends_on: [014]\n---\n\n# 015 — Session authentication\n"
+        }
+      ],
+      "expected_behavior": [
+        "Rereads the contract and translates the newly decided entry into criteria citing it.",
+        "Empties ## Open questions only for the gaps the contract now settles, and leaves the rest.",
+        "Runs the check, reports any dependency on a spec 014 that does not exist under specs/, and keeps status: draft until the check passes and the user approves."
+      ]
+    }
+  ]
+}
