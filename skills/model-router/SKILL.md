@@ -119,5 +119,5 @@ For a step on `dispatch` (red-team in the default profile), follow section 5 of 
 - Read `references/harnesses.md` for the profile format, per-harness file keys and the dispatch contract.
 - Read `references/evidence.md` to see the source of a rule before changing it.
 - Run `node scripts/router.mjs doctor` after editing a profile, and `generate` to write agent files.
-- Edit a profile from `profiles/default.json` or one of the examples in `profiles/`: `chatgpt-codex.json`, `copilot-pro.json`, `opencode-mixed.json`, `antigravity-only.json` and `antigravity-openrouter.json`. Copy the closest one to `profile.local.json`; do not edit `default.json` for one user.
+- Edit a profile from `profiles/default.json` or one of the examples in `profiles/examples/`: `chatgpt-codex.json`, `copilot-pro.json`, `opencode-mixed.json`, `antigravity-only.json` and `antigravity-openrouter.json`. Copy the closest one to `profile.local.json`; do not edit `default.json` for one user.
 - Edit a route agent's instructions in `prompts/<route>.md`, such as `prompts/scout.md`, never in the generated agent files: `generate` copies `architect.md`, `implementer.md`, `red-team.md`, `reviewer.md`, `scout.md`, `web-analyst.md`, `web-extractor.md` and `web-researcher.md` into them.
