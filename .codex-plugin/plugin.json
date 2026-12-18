@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "materia",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Agent skills that take an idea through exploration, ADRs and specs to agent-ready tickets, and route sub-agent work to the model class each task needs.",
   "author": {
     "name": "Yanis Dib"
