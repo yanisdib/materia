@@ -24,7 +24,7 @@ exploration → glossary + adr → specification → implementation-plan
 
 | Skill | State | What it does |
 | --- | --- | --- |
-| **exploration** | beta | Interviews you in numbered question rounds until every decision about an idea, design, or plan is resolved. Records each session under `docs/explorations/`, with one decision file per scope. At the end it hands the settled decisions to the glossary and adr skills. |
+| **exploration** | beta | Interviews you in numbered question rounds until every decision about an idea, design, or plan is resolved. Records each session under `docs/explorations/`, with one decision file per scope. At the end it asks whether to hand the settled decisions to the glossary and adr skills. |
 | **glossary** | alpha | Keeps the project's domain terms, their state transitions and banned synonyms in `GLOSSARY.md`, proposing each change as a diff you approve. |
 | **adr** | alpha | Records settled architecture decisions as minimal MADR files under `docs/adr/`. A decision qualifies only if it is hard to reverse, not obvious without context and the result of a real trade-off. |
 | **specification** | alpha | Translates settled decisions from an exploration session and the ADRs into lean What/Why specs under `specs/`, named `001-name.md`, each acceptance criterion traced to its decision. Reads only the session's files, `GLOSSARY.md` and `docs/adr/`, and writes only to `specs/`. A bundled check fails any spec with an open question, an ambiguous word, an untraced requirement or implementation detail. |

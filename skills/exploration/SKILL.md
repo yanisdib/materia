@@ -1,6 +1,6 @@
 ---
 name: exploration
-description: Explore an idea, design, or plan by questioning the user in numbered rounds until every decision is made, record each session under docs/explorations, then hand the settled decisions to the glossary and adr skills. Use when the user wants to think an idea through before planning it, or asks to explore one.
+description: Explore an idea, design, or plan by questioning the user in numbered rounds until every decision is made, record each session under docs/explorations, then offer to hand the settled decisions to the glossary and adr skills. Use when the user wants to think an idea through before planning it, or asks to explore one.
 ---
 
 Explore the user's idea until it is mature enough to plan. Question the user with the Socratic method until nothing is left to ask and you and the user agree on every aspect of the idea.
@@ -51,7 +51,7 @@ Rules for keeping the map:
 - **Flag a changed fact.** If a new fact changes a decision of this session, set it back to `OPEN`, add it to the Open list, and say why. Do not edit the decision silently.
 - **Our reading.** Label your own synthesis across sources as "Our reading". It is an inference, not a source claim.
 - **Update at once.** Write each decision as `DECIDED` the moment the user answers, with every field filled.
-- **Closed means read-only.** Once the glossary diff and the ADRs are approved or declined, set the state to `closed`. Never edit a closed session again, with one exception: add `Superseded by EXPLO-<NNN>-<ID>` to a decision that a later session replaces.
+- **Closed means read-only.** Once the handoff in the Glossary and ADRs section is done or declined, set the state to `closed`. Never edit a closed session again, with one exception: add `Superseded by EXPLO-<NNN>-<ID>` to a decision that a later session replaces.
 
 ## Earlier sessions
 
@@ -203,18 +203,27 @@ If the user disputes a line, set that decision back to `OPEN`, add it to the Ope
 
 ## Glossary and ADRs
 
-Once the user accepts the recap, every decision of the session is settled. Hand them over in this order, before the session closes:
+Once the user accepts the recap, every decision of the session is settled. Before the session closes, ask the user whether to hand the decisions to the glossary and adr skills. Run neither skill until the user says yes.
 
-1. **The glossary skill**, whenever the session introduces or refines a domain concept. Give it the session folder and the IDs of the `DECIDED` decisions.
-2. **The adr skill**, with the same folder and IDs. It runs the three gates and proposes ADRs for the decisions that pass.
+1. **Pick the IDs.** Take the `DECIDED` decisions, never an open question, a deferral, or an open check. A deferral is marked `DECIDED` but settles nothing yet, so leave its ID out.
+2. **Find what is needed.** The glossary is needed when a decision introduces or refines a domain concept. ADRs are needed when a decision looks hard to reverse, not obvious without context, and the result of a real trade-off. The adr skill makes the final call with its three gates.
+3. **Ask once, in one message,** only about what is needed, naming the terms and decisions in words:
 
-Pass only `DECIDED` decisions, never an open question, a deferral, or an open check. A deferral is marked `DECIDED` but settles nothing yet, so leave its ID out. Each skill shows its proposal and writes only what the user approves. When the adr skill reports a new ADR, add its ID to the decision's ADR field in its scope file.
+   ```
+   HANDOFF
+   1. Glossary: run the glossary skill to define Streak, Check-in, and Friend circle, from A1, B2, and D2? (yes / no)
+   2. ADRs: run the adr skill on the 7 decided decisions? A1 Sharing limits and B2 Sync model look likely to need one. (yes / no)
+   ```
 
-If either skill is unavailable, don't write the glossary or the ADRs yourself. List the candidate terms and decisions under Open in the session file, and tell the user which skill would handle them.
+   When neither is needed, say so and skip the question.
+4. **Run what the user approves,** the glossary skill first, then the adr skill. Give each the session folder and the IDs from step 1. Each skill shows its proposal and writes only what the user approves. When the adr skill reports a new ADR, add its ID to the decision's ADR field in its scope file.
+5. **When the user declines one,** run nothing for it, and tell them they can run that skill on the session folder later.
+
+If an approved skill is unavailable, don't write the glossary or the ADRs yourself. List the candidate terms and decisions under Open in the session file, and tell the user which skill would handle them.
 
 ## Next step
 
-Once the glossary diff and the ADRs are approved or declined, offer the next steps. Start none without their go-ahead.
+Once the handoff is done or declined, offer the next steps. Start none without their go-ahead.
 
 1. **Optional research.** Offer to research the whole decision map in depth with a research skill, if one is available, and to write the findings into the session file's evidence. The plan can then use those sourced facts.
 2. **Planning.** Offer to turn the recap into epics and issues, using the user's own planning skill or an existing one they choose. If the exploration was used on its own, the session folder holds what they can plan from.
