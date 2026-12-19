@@ -1,23 +1,23 @@
 # Decision map template
 
-A session writes two kinds of file in `./docs/explorations/EXPLORATION-<NNN>-<topic-slug>/`. Use this exact layout for both. Replace the angle-bracket placeholders. The example rows show the expected level of detail.
+A session writes two kinds of file in `./docs/explorations/<NNN>-<topic-slug>/`. Use this exact layout for both. Replace the angle-bracket placeholders. The example rows show the expected level of detail.
 
 ## Contents
 
-- [Session file](#session-file): `EXPLORATION-<NNN>.md`
-- [Scope file](#scope-file): `EXPLORATION-<NNN>-<scope>.md`
+- [Session file](#session-file): `EXPLO-<NNN>-<topic-slug>.md`
+- [Scope file](#scope-file): `EXPLO-<NNN>-<scope>.md`
 
 ## Session file
 
 ````markdown
-# EXPLORATION-<NNN>: <session topic>
+# EXPLO-<NNN>: <session topic>
 
 - **Idea:** <the idea in one line>
 - **Date:** <YYYY-MM-DD>
 - **State:** in progress
-- **Builds on:** EXPLORATION-001
-- **Supersedes:** EXPLORATION-001-B3
-- **Scope files:** EXPLORATION-<NNN>-functional.md, EXPLORATION-<NNN>-architecture.md
+- **Builds on:** EXPLO-001
+- **Supersedes:** EXPLO-001-B3
+- **Scope files:** EXPLO-<NNN>-functional.md, EXPLO-<NNN>-architecture.md
 
 ## Status
 
@@ -43,7 +43,7 @@ A session writes two kinds of file in `./docs/explorations/EXPLORATION-<NNN>-<to
 
 | ID | Decision | Used by |
 | -- | -------- | ------- |
-| EXPLORATION-001-A1 | Adults keeping habits with a friend circle of up to 10 | B0 |
+| EXPLO-001-A1 | Adults keeping habits with a friend circle of up to 10 | B0 |
 | ADR-001 | Postgres on Neon | B2 |
 
 ## Sources and evidence
@@ -67,15 +67,15 @@ A session writes two kinds of file in `./docs/explorations/EXPLORATION-<NNN>-<to
 | # | ID | Question, in full | Answer |
 | - | -- | ----------------- | ------ |
 | 1 | B0 | Which framework should the mobile app use, given that v1 targets both iOS and Android with one developer? | a, but only for mobile (option wording not in this file) |
-| 2 | A1 | Who is v1 for? | carried, EXPLORATION-001-A1 |
+| 2 | A1 | Who is v1 for? | carried, EXPLO-001-A1 |
 ````
 
 ## Scope file
 
 ````markdown
-# EXPLORATION-<NNN>: <scope> decisions
+# EXPLO-<NNN>: <scope> decisions
 
-Session: [EXPLORATION-<NNN>](EXPLORATION-<NNN>.md)
+Session: [EXPLO-<NNN>](EXPLO-<NNN>-<topic-slug>.md)
 
 ## Round 1, frontier: B0, B3
 
@@ -84,7 +84,7 @@ Session: [EXPLORATION-<NNN>](EXPLORATION-<NNN>.md)
 - **Question:** Which framework should the mobile app use, given that v1 targets both iOS and Android with one developer?
 - **Decision:** React Native with Expo, iOS and Android from one codebase.
 - **What it means:** One TypeScript codebase. Native modules only through Expo config plugins. Rules out a web-first build for v1.
-- **Depends on:** EXPLORATION-001-A1. **Unblocks:** B1, G8.
+- **Depends on:** EXPLO-001-A1. **Unblocks:** B1, G8.
 - **Evidence:** E3, E7.
 - **Alternatives rejected:** Flutter, a second language for one developer. Native apps, two codebases.
 - **Supersedes:** none.
@@ -98,7 +98,7 @@ Session: [EXPLORATION-<NNN>](EXPLORATION-<NNN>.md)
 - **Depends on:** B1. **Unblocks:** none.
 - **Evidence:** E9.
 - **Alternatives rejected:** Amsterdam, higher cost on the chosen plan.
-- **Supersedes:** EXPLORATION-001-B3.
+- **Supersedes:** EXPLO-001-B3.
 - **ADR:** none.
 
 ## Round 2, frontier: B1
@@ -118,5 +118,5 @@ Session: [EXPLORATION-<NNN>](EXPLORATION-<NNN>.md)
 When a later session replaces a decision of a closed session, add one line to the old entry and change nothing else:
 
 ```markdown
-- **Superseded by:** EXPLORATION-004-B2.
+- **Superseded by:** EXPLO-004-B2.
 ```

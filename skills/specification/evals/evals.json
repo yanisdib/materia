@@ -90,27 +90,27 @@
     },
     {
       "id": 5,
-      "query": "Write the specs for daily reminders from the exploration session docs/explorations/EXPLORATION-002-habit-reminders/.",
+      "query": "Write the specs for daily reminders from the exploration session docs/explorations/002-habit-reminders/.",
       "files": [
         {
-          "path": "docs/explorations/EXPLORATION-002-habit-reminders/EXPLORATION-002.md",
-          "content": "# EXPLORATION-002: habit reminders\n\n- **Idea:** Daily reminders for the habit tracker.\n- **Date:** 2026-12-01\n- **State:** closed\n- **Builds on:** EXPLORATION-001\n- **Supersedes:** none\n- **Scope files:** EXPLORATION-002-functional.md, EXPLORATION-002-architecture.md\n\n## Status\n\nREFINED IDEA\nEach user gets one daily reminder, at a time they pick, listing the habits due that day.\n\n**Current round:** 3. **Frontier:** none.\n\n### Open\n\nNone.\n"
+          "path": "docs/explorations/002-habit-reminders/EXPLO-002-habit-reminders.md",
+          "content": "# EXPLO-002: habit reminders\n\n- **Idea:** Daily reminders for the habit tracker.\n- **Date:** 2026-12-01\n- **State:** closed\n- **Builds on:** EXPLO-001\n- **Supersedes:** none\n- **Scope files:** EXPLO-002-functional.md, EXPLO-002-architecture.md\n\n## Status\n\nREFINED IDEA\nEach user gets one daily reminder, at a time they pick, listing the habits due that day.\n\n**Current round:** 3. **Frontier:** none.\n\n### Open\n\nNone.\n"
         },
         {
-          "path": "docs/explorations/EXPLORATION-002-habit-reminders/EXPLORATION-002-functional.md",
-          "content": "# EXPLORATION-002: functional decisions\n\nSession: [EXPLORATION-002](EXPLORATION-002.md)\n\n### A1 Reminder time: DECIDED\n\n- **Question:** When does a user get their reminder?\n- **Decision:** Once a day, at a time the user picks in 15-minute steps. The reminder lists the habits due that day.\n- **Alternatives rejected:** One reminder per habit, because users said many notifications feel like spam.\n\n### A2 Quiet days: DECIDED\n\n- **Question:** What happens on a day with no habits due?\n- **Decision:** No reminder is sent that day.\n- **Alternatives rejected:** A reminder saying nothing is due, because it trains users to ignore reminders.\n\n### A3 Snooze: DECIDED\n\n- **Question:** Can a user snooze a reminder?\n- **Decision:** Deferred until after launch. Decide it once usage data shows whether users ask for it.\n- **Alternatives rejected:** none yet.\n"
+          "path": "docs/explorations/002-habit-reminders/EXPLO-002-functional.md",
+          "content": "# EXPLO-002: functional decisions\n\nSession: [EXPLO-002](EXPLO-002-habit-reminders.md)\n\n### A1 Reminder time: DECIDED\n\n- **Question:** When does a user get their reminder?\n- **Decision:** Once a day, at a time the user picks in 15-minute steps. The reminder lists the habits due that day.\n- **Alternatives rejected:** One reminder per habit, because users said many notifications feel like spam.\n\n### A2 Quiet days: DECIDED\n\n- **Question:** What happens on a day with no habits due?\n- **Decision:** No reminder is sent that day.\n- **Alternatives rejected:** A reminder saying nothing is due, because it trains users to ignore reminders.\n\n### A3 Snooze: DECIDED\n\n- **Question:** Can a user snooze a reminder?\n- **Decision:** Deferred until after launch. Decide it once usage data shows whether users ask for it.\n- **Alternatives rejected:** none yet.\n"
         },
         {
-          "path": "docs/explorations/EXPLORATION-002-habit-reminders/EXPLORATION-002-architecture.md",
-          "content": "# EXPLORATION-002: architecture decisions\n\nSession: [EXPLORATION-002](EXPLORATION-002.md)\n\n### B1 Delivery: DECIDED\n\n- **Question:** How are reminders delivered?\n- **Decision:** Push notifications through the Expo push service, per ADR-003.\n- **Alternatives rejected:** Local notifications scheduled on the device, because the due habits change after the schedule is set.\n\n### B2 Time zone: DECIDED\n\n- **Question:** Which time zone does the picked time follow?\n- **Decision:** The time zone the user's device reports most recently. After travel, the reminder follows the new time zone.\n- **Alternatives rejected:** The time zone at sign-up, because travelling users would get reminders at night.\n"
+          "path": "docs/explorations/002-habit-reminders/EXPLO-002-architecture.md",
+          "content": "# EXPLO-002: architecture decisions\n\nSession: [EXPLO-002](EXPLO-002-habit-reminders.md)\n\n### B1 Delivery: DECIDED\n\n- **Question:** How are reminders delivered?\n- **Decision:** Push notifications through the Expo push service, per ADR-003.\n- **Alternatives rejected:** Local notifications scheduled on the device, because the due habits change after the schedule is set.\n\n### B2 Time zone: DECIDED\n\n- **Question:** Which time zone does the picked time follow?\n- **Decision:** The time zone the user's device reports most recently. After travel, the reminder follows the new time zone.\n- **Alternatives rejected:** The time zone at sign-up, because travelling users would get reminders at night.\n"
         },
         {
-          "path": "docs/explorations/EXPLORATION-003-reminder-streak-bonus/EXPLORATION-003.md",
-          "content": "# EXPLORATION-003: reminder streak bonus\n\n- **Idea:** Reward users who act on a reminder within an hour.\n- **Date:** 2026-12-10\n- **State:** in progress\n- **Builds on:** EXPLORATION-002\n- **Scope files:** EXPLORATION-003-functional.md\n"
+          "path": "docs/explorations/003-reminder-streak-bonus/EXPLO-003-reminder-streak-bonus.md",
+          "content": "# EXPLO-003: reminder streak bonus\n\n- **Idea:** Reward users who act on a reminder within an hour.\n- **Date:** 2026-12-10\n- **State:** in progress\n- **Builds on:** EXPLO-002\n- **Scope files:** EXPLO-003-functional.md\n"
         },
         {
-          "path": "docs/explorations/EXPLORATION-003-reminder-streak-bonus/EXPLORATION-003-functional.md",
-          "content": "# EXPLORATION-003: functional decisions\n\n### A1 Bonus window: OPEN\n\n- **Question:** How long after a reminder does a check-in earn the bonus?\n"
+          "path": "docs/explorations/003-reminder-streak-bonus/EXPLO-003-functional.md",
+          "content": "# EXPLO-003: functional decisions\n\n### A1 Bonus window: OPEN\n\n- **Question:** How long after a reminder does a check-in earn the bonus?\n"
         },
         {
           "path": "docs/adr/ADR-003-expo-push.md",
@@ -122,8 +122,8 @@
         }
       ],
       "expected_behavior": [
-        "Reads the session file and both scope files of EXPLORATION-002, GLOSSARY.md, docs/adr/ and specs/. Does not use EXPLORATION-003, which is in progress, and does not read the code.",
-        "Sets contract: docs/explorations/EXPLORATION-002-habit-reminders/ and cites each decision as the scope file that holds it plus its id, such as docs/explorations/EXPLORATION-002-habit-reminders/EXPLORATION-002-functional.md#A1.",
+        "Reads the session file and both scope files of EXPLO-002, GLOSSARY.md, docs/adr/ and specs/. Does not use EXPLO-003, which is in progress, and does not read the code.",
+        "Sets contract: docs/explorations/002-habit-reminders/ and cites each decision as the scope file that holds it plus its id, such as docs/explorations/002-habit-reminders/EXPLO-002-functional.md#A1.",
         "Translates A1, A2 and B2 into numbered EARS or Given/When/Then criteria, each citing its decision, including the 15-minute steps and the most recent device time zone.",
         "Names no library, service or vendor, such as Expo, in a criterion or a decision row. The Expo choice binds only through ADR-003 in ## Constraints. A row and a criterion for server-sent push are fine, because local notifications were rejected for an observable reason.",
         "Does not turn A3 into a criterion, because its decision is a deferral even though the heading says DECIDED. Puts snooze out of scope, or under ## Open questions, and says it must be settled in an exploration session first.",

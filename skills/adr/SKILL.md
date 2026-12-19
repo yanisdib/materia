@@ -12,7 +12,7 @@ Record a settled decision as an ADR when, and only when, it passes all three gat
 
 ## Input
 
-- **From an exploration session.** You receive a session folder, such as `./docs/explorations/EXPLORATION-004-habit-reminders/`, and the IDs of its `DECIDED` decisions. Read each decision's entry in its scope file: Question, Decision, What it means, and Alternatives rejected.
+- **From an exploration session.** You receive a session folder, such as `./docs/explorations/004-habit-reminders/`, and the IDs of its `DECIDED` decisions. Read each decision's entry in its scope file: Question, Decision, What it means, and Alternatives rejected.
 - **From the user directly.** Get the decision, the constraint behind it, and each alternative with the reason it was rejected. Ask only for what is missing.
 - **Only settled decisions.** Never write an ADR for an open question, a deferral, or an open check. If the user asks for one, say it isn't decided yet.
 
@@ -52,8 +52,8 @@ Decisions that usually pass: the system's architectural shape, the integration p
 
 | Decision | Hard to reverse | Not obvious | Real trade-off | ADR |
 | -------- | --------------- | ----------- | -------------- | --- |
-| EXPLORATION-001-B1 Server stack | yes, the API and jobs are built on it | no, it is the default for the client stack | yes | no |
-| EXPLORATION-001-D1 Free plan limit of 3 habits | no, it is a setting | no | yes | no, a product rule that changes no architecture; it belongs in the product docs |
+| EXPLO-001-B1 Server stack | yes, the API and jobs are built on it | no, it is the default for the client stack | yes | no |
+| EXPLO-001-D1 Free plan limit of 3 habits | no, it is a setting | no | yes | no, a product rule that changes no architecture; it belongs in the product docs |
 
 ## File
 

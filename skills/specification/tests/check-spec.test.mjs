@@ -9,7 +9,7 @@ import { adrStatus, avoidedTerms, checkSpec, covered, main, mapDecision, parseFr
 const TEMPLATE = fs.readFileSync(new URL("../references/spec-template.md", import.meta.url), "utf8");
 const GOOD = TEMPLATE.split("## Filled example")[1].match(/````markdown\n([\s\S]*?)\n````/)[1];
 
-const CONTRACT = `# EXPLORATION-002: security decisions
+const CONTRACT = `# EXPLO-002: security decisions
 
 #### A2 Revoke all: DECIDED
 
@@ -21,10 +21,10 @@ const CONTRACT = `# EXPLORATION-002: security decisions
 `;
 const ADR = "# ADR 0007: Opaque session tokens in Redis\n\nStatus: accepted\n";
 const GLOSSARY = "# Auth\n\n## Language\n\n**Session**:\nA signed-in period for one user on one device.\n_Avoid_: login, auth session\n";
-const SESSION = "docs/explorations/EXPLORATION-002-auth-rewrite/";
-const SCOPE = `${SESSION}EXPLORATION-002-security.md`;
+const SESSION = "docs/explorations/002-auth-rewrite/";
+const SCOPE = `${SESSION}EXPLO-002-security.md`;
 const FILES = {
-  [`${SESSION}EXPLORATION-002.md`]: "# EXPLORATION-002: auth rewrite\n\n- **State:** closed\n",
+  [`${SESSION}EXPLO-002-auth-rewrite.md`]: "# EXPLO-002: auth rewrite\n\n- **State:** closed\n",
   [SCOPE]: CONTRACT.replace(/^####/gm, "###"),
   "docs/adr/ADR-007-session-tokens.md": ADR,
   "GLOSSARY.md": GLOSSARY,
@@ -56,7 +56,7 @@ test("SP01 wants spec, title, status and an existing contract", () => {
   assert.ok(errs(GOOD.replace("spec: 014", "spec: REQ-014")).includes("SP01"));
   assert.ok(errs(GOOD.replace("status: ready", "status: filed")).includes("SP01"));
   assert.ok(errs(GOOD.replace(/^contract: .*$/m, "")).includes("SP01"));
-  assert.ok(errs(GOOD, { read: reader({ [SCOPE]: null, [`${SESSION}EXPLORATION-002.md`]: null }), list: () => null }).includes("SP01"));
+  assert.ok(errs(GOOD, { read: reader({ [SCOPE]: null, [`${SESSION}EXPLO-002-auth-rewrite.md`]: null }), list: () => null }).includes("SP01"));
 });
 
 test("SP02 wants <nnn>-<kebab-name>.md matching the spec number", () => {
@@ -123,7 +123,7 @@ test("SP11 accepts only settled sources", () => {
 });
 
 test("SP11 finds a decision in the session's scope file, or anywhere in the session folder", () => {
-  assert.ok(errs(GOOD.replace(`${SCOPE}#A3`, `${SESSION}EXPLORATION-002-functional.md#A3`)).includes("SP11"), "a scope file that does not exist");
+  assert.ok(errs(GOOD.replace(`${SCOPE}#A3`, `${SESSION}EXPLO-002-functional.md#A3`)).includes("SP11"), "a scope file that does not exist");
   assert.deepEqual(errs(GOOD.replace(`${SCOPE}#A3`, `${SESSION}#A3`)), [], "the session folder with an id");
 });
 

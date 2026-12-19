@@ -12,7 +12,7 @@ Keep the project's domain language in `GLOSSARY.md`: one name per concept, what 
 
 ## Input
 
-- **From an exploration session.** You receive a session folder, such as `./docs/explorations/EXPLORATION-004-habit-reminders/`, and the IDs of its `DECIDED` decisions. Read those entries in its scope files, and the user's answers in its round log, where naming choices often appear.
+- **From an exploration session.** You receive a session folder, such as `./docs/explorations/004-habit-reminders/`, and the IDs of its `DECIDED` decisions. Read those entries in its scope files, and the user's answers in its round log, where naming choices often appear.
 - **From the user directly.** Take the terms they want settled. When the meaning or the preferred word is unclear, ask before proposing.
 - **Only settled meaning.** Never build a term from an open question, a deferral, or an open check.
 

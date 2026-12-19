@@ -7,7 +7,7 @@ Translate decisions that are already settled into specs that say **what** a chan
 
 ## Guardrails
 
-- **Reads**: the contract, which is the exploration session the specs translate: a folder such as `docs/explorations/EXPLORATION-002-auth-rewrite/`, whose scope files hold the decisions, or an older single-file decision map under `docs/decision-maps/`; `GLOSSARY.md`, with any glossary `GLOSSARY-MAP.md` links; `docs/adr/`; and the existing specs under `specs/`, to number and avoid overlap. Nothing else.
+- **Reads**: the contract, which is the exploration session the specs translate: a folder such as `docs/explorations/002-auth-rewrite/`, whose scope files hold the decisions, or an older single-file decision map under `docs/decision-maps/`; `GLOSSARY.md`, with any glossary `GLOSSARY-MAP.md` links; `docs/adr/`; and the existing specs under `specs/`, to number and avoid overlap. Nothing else.
 - **Writes**: spec files under `specs/`, and nothing else. Never edit the contract, an ADR, the glossary, the code or an agent instructions file.
 - **Read-only constraints**: `GLOSSARY.md` and `docs/adr/` bind every spec and every implementer. When an unforeseen technical blocker invalidates an assumption in one of them, pause. Propose an ADR amendment to the user: the ADR, the assumption, the evidence, the amended text, and the specs it affects. The user amends the ADR; you never write it. Continue only once the amended ADR is in `docs/adr/`. Every spec carries this rule in its `## Constraints`.
 - **Settled only**: a criterion translates a `DECIDED` entry of the contract or an accepted ADR. A gap those sources leave is an open question, never a choice you make.

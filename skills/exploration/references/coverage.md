@@ -1,6 +1,6 @@
 # Coverage checklists
 
-Pick the checklist for the idea's type, and combine checklists when the idea spans more than one. Each checklist also names its **scopes**. A scope groups dimensions, and each scope with a decision gets its own scope file, `EXPLORATION-<NNN>-<scope>.md`. Use these scope names exactly, so sessions stay comparable. Each line is a dimension that needs at least one `DECIDED` decision in the map. Add dimensions specific to the idea. Drop a dimension only when the user explicitly says it does not apply, and record that as a decision.
+Pick the checklist for the idea's type, and combine checklists when the idea spans more than one. Each checklist also names its **scopes**. A scope groups dimensions, and each scope with a decision gets its own scope file, `EXPLO-<NNN>-<scope>.md`. Use these scope names exactly, so sessions stay comparable. Each line is a dimension that needs at least one `DECIDED` decision in the map. Add dimensions specific to the idea. Drop a dimension only when the user explicitly says it does not apply, and record that as a decision.
 
 ## Software product
 

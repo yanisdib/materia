@@ -19,21 +19,21 @@ A decision is **decided** once the user explicitly chooses. The **frontier** is 
 
 ### One session, one folder
 
-Each exploration session writes its map to its own folder, `./docs/explorations/EXPLORATION-<NNN>-<topic-slug>/`, such as `EXPLORATION-004-habit-reminders/`. A session is one run of this skill, from the first round to the accepted recap. Keep only exploration folders in `./docs/explorations/`.
+Each exploration session writes its map to its own folder, `./docs/explorations/<NNN>-<topic-slug>/`, such as `004-habit-reminders/`. A session is one run of this skill, from the first round to the accepted recap. Keep only exploration folders in `./docs/explorations/`.
 
-- `<NNN>` is one more than the highest number in `./docs/explorations/`, padded to three digits. The first session is 001. Never reuse or change a number once the folder is merged, because other documents cite it. If another branch merged the same number first, take the next free number before anything cites yours.
-- `<topic-slug>` names the session's topic in two to four lowercase words joined by hyphens.
+- `<NNN>` is one more than the highest number in `./docs/explorations/`, padded to three digits. Count folders in the old layout too. The first session is 001. Never reuse or change a number once the folder is merged, because other documents cite it. If another branch merged the same number first, take the next free number before anything cites yours.
+- `<topic-slug>` says what the session decides, in two to four lowercase words joined by hyphens, such as `habit-reminders` or `billing-tenancy`. Avoid vague words such as `idea`, `new-feature`, or `misc`, and never use a scope name such as `architecture` as the slug.
 - Create the folders if they are missing. If you're not in the repository the idea belongs to, say so before creating them.
 
 The folder holds two kinds of file. Follow the layout in [references/decision-map-template.md](references/decision-map-template.md).
 
-- **The session file, `EXPLORATION-<NNN>.md`.** Everything about the session except the decisions:
+- **The session file, `EXPLO-<NNN>-<topic-slug>.md`,** named after its folder, such as `EXPLO-004-habit-reminders.md`. Everything about the session except the decisions:
   - **Header:** the idea, the date, the state (`in progress` or `closed`), **Builds on** (earlier sessions), and **Supersedes** (earlier decisions this session replaces).
   - **Status:** the recap, the current round and its frontier, the **Open** list, and the coverage list. The Open list holds every decision or check still needing a call, written as its full question, with the reason and the blocking condition if any. A session that loses its context must be able to resume from this file alone.
   - **Carried decisions:** a table of the earlier decisions and ADRs this session relies on, each with its ID and its choice in words.
   - **Sources and evidence:** every fact and every source, grouped by topic, such as market, regulation, or platform. Each item has its ID, its source, and exactly one status tag. Studies that compare results go in a table: study, setting, result, status.
   - **Round log, at the bottom:** a table per round mapping each question to its decision ID and the user's answer.
-- **Scope files, `EXPLORATION-<NNN>-<scope>.md`.** The decisions, one file per scope, such as `EXPLORATION-004-architecture.md`. Take the scopes from the idea type's list in [references/coverage.md](references/coverage.md). Create a scope file when the session first asks a question in that scope, and never an empty one. Group its decisions by round. Every decision is a full entry with its state shown, `DECIDED` or `OPEN`, and these fields:
+- **Scope files, `EXPLO-<NNN>-<scope>.md`.** The decisions, one file per scope, such as `EXPLO-004-architecture.md`. Take the scopes from the idea type's list in [references/coverage.md](references/coverage.md). Create a scope file when the session first asks a question in that scope, and never an empty one. Group its decisions by round. Every decision is a full entry with its state shown, `DECIDED` or `OPEN`, and these fields:
   - **Question**: the question as asked, in full, so the entry reads on its own.
   - **Decision**: the choice, with any detail the user added.
   - **What it means**: how it will be carried out, and what it rules out.
@@ -46,12 +46,12 @@ The folder holds two kinds of file. Follow the layout in [references/decision-ma
 Rules for keeping the map:
 
 - **Sources and decisions stay apart.** A scope file never holds a source, URL, author, or citation, only evidence IDs. The evidence part never states a choice.
-- **Stable IDs.** Give each decision and evidence item an ID that is unique across the session's files, such as A1, B0, or E3. Outside the session, cite it with the session prefix, such as `EXPLORATION-001-B1`. Retire an ID by marking it, never by renumbering.
+- **Stable IDs.** Give each decision and evidence item an ID that is unique across the session's files, such as A1, B0, or E3. Outside the session, cite it with the session prefix, such as `EXPLO-001-B1`. Retire an ID by marking it, never by renumbering.
 - **Status tags.** Tag every evidence item with one of: `[confirmed]`, `[corrected]`, `[secondary]`, `[unverified]`, `[contested]`, `[do not cite]`. When a check corrects a fact, fold the correction into that item and update its tag. Do not keep a separate corrections list.
 - **Flag a changed fact.** If a new fact changes a decision of this session, set it back to `OPEN`, add it to the Open list, and say why. Do not edit the decision silently.
 - **Our reading.** Label your own synthesis across sources as "Our reading". It is an inference, not a source claim.
 - **Update at once.** Write each decision as `DECIDED` the moment the user answers, with every field filled.
-- **Closed means read-only.** Once the glossary diff and the ADRs are approved or declined, set the state to `closed`. Never edit a closed session again, with one exception: add `Superseded by EXPLORATION-<NNN>-<ID>` to a decision that a later session replaces.
+- **Closed means read-only.** Once the glossary diff and the ADRs are approved or declined, set the state to `closed`. Never edit a closed session again, with one exception: add `Superseded by EXPLO-<NNN>-<ID>` to a decision that a later session replaces.
 
 ## Earlier sessions
 
@@ -60,7 +60,7 @@ Before anything else, list `./docs/explorations/` and read the header of each se
 - **Resume an open session.** If a session on this idea is `in progress`, continue it in its own files, with its round numbers and IDs. Its `OPEN` entries and coverage gaps join the frontier.
 - **Otherwise start a new session** with the next number. List the closed sessions it continues under Builds on. Read their session files, and the scope files the request touches, in full before Round 1. When the request only partly overlaps an earlier session, say so and ask whether it builds on it.
 - **Their decisions stand.** A `DECIDED` entry of an earlier session is already answered. Add it to the Carried decisions table, use it as a dependency, and never ask it again.
-- **Skip what is settled.** Before asking a question, compare your lean or recommendation with what an earlier session decides. When they match exactly, drop the question and record it in the round log with the answer "carried, <full ID>", such as "carried, EXPLORATION-001-B1". Ask only what earlier sessions leave open or never cover.
+- **Skip what is settled.** Before asking a question, compare your lean or recommendation with what an earlier session decides. When they match exactly, drop the question and record it in the round log with the answer "carried, <full ID>", such as "carried, EXPLO-001-B1". Ask only what earlier sessions leave open or never cover.
 - **Raise a conflict, don't re-ask.** When your recommendation differs from a decided entry, or a new fact weakens it, flag the decision, say what differs and why, and offer to reopen it. It stays decided until the user reopens it.
 - **Supersede, never edit.** When the user reopens an earlier decision, decide it again in this session under a new ID. Record the old ID under Supersedes, on the new decision and in the header, and add `Superseded by <new full ID>` to the old entry.
 - **Read the glossary and the ADRs.** Use the glossary's terms in your questions, and never a word it lists under `_Avoid_`. An accepted ADR stands like a `DECIDED` entry: carry it, and raise a conflict with it the same way instead of re-asking. Check `src/` for the terms and patterns the code already uses.
@@ -126,7 +126,7 @@ a. <choice, as how you would carry it out> (<confidence>)
 b. <choice, as how you would carry it out> (<confidence>)
 Recommendation: <recommended decision with a factual explanation>
 
-<example answer line> · ./docs/explorations/EXPLORATION-<NNN>-<topic-slug>/
+<example answer line> · ./docs/explorations/<NNN>-<topic-slug>/
 ```
 
 - **Standalone questions.** Write every question so it makes sense read alone, as if the user had never seen the earlier rounds. Name the thing being decided, the layer it belongs to, the earlier decisions it rests on, and why it matters now. State each choice in full.
@@ -221,4 +221,7 @@ Once the glossary diff and the ADRs are approved or declined, offer the next ste
 
 ## Old patterns
 
-Earlier versions of this skill wrote one map per idea as a single file, either `decision-map.md` in the `docs` folder or `<NNN>-<idea-slug>.md` in `docs/decision-maps`. When such a file exists, treat it as a closed session that new sessions can build on. Offer to move it to `./docs/explorations/EXPLORATION-<NNN>-<idea-slug>/EXPLORATION-<NNN>.md`, keeping its number when it has one and taking the next free number otherwise.
+Earlier versions of this skill used other layouts. Treat each as a closed session that new sessions can build on, and cite its decisions by the prefix it already uses.
+
+- **One file per idea:** `decision-map.md` in the `docs` folder, or `<NNN>-<idea-slug>.md` in `docs/decision-maps`. Offer to move it to `./docs/explorations/<NNN>-<idea-slug>/EXPLO-<NNN>-<idea-slug>.md`, keeping its number when it has one and taking the next free number otherwise.
+- **Long prefix:** a folder `./docs/explorations/EXPLORATION-<NNN>-<topic-slug>/` with `EXPLORATION-<NNN>.md` and `EXPLORATION-<NNN>-<scope>.md`, cited as `EXPLORATION-<NNN>-<ID>`. Leave it as it is, because other documents cite those names.
